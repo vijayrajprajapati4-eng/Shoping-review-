@@ -1040,38 +1040,42 @@
       c.width = 180;
       c.height = 180;
       const ctx = c.getContext("2d");
-      const grad = ctx.createLinearGradient(0, 0, 180, 180);
-      grad.addColorStop(0, "#007AFF");
-      grad.addColorStop(1, "#0047AB");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 180, 180);
-      ctx.strokeStyle = "#FFFFFF";
-      ctx.lineWidth = 10;
-      ctx.lineJoin = "round";
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(52, 62);
-      ctx.lineTo(128, 62);
-      ctx.lineTo(136, 138);
-      ctx.lineTo(44, 138);
-      ctx.closePath();
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(90, 62, 22, Math.PI, 0, false);
-      ctx.stroke();
-      ctx.strokeStyle = "#34D399";
-      ctx.lineWidth = 11;
-      ctx.beginPath();
-      ctx.moveTo(72, 102);
-      ctx.lineTo(85, 115);
-      ctx.lineTo(110, 88);
-      ctx.stroke();
-      const appleIcon = document.getElementById("apple-touch-icon");
-      if (appleIcon) appleIcon.href = c.toDataURL("image/png");
+      if (ctx) {
+        const grad = ctx.createLinearGradient(0, 0, 180, 180);
+        grad.addColorStop(0, "#007AFF");
+        grad.addColorStop(1, "#0047AB");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 180, 180);
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = 10;
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(52, 62);
+        ctx.lineTo(128, 62);
+        ctx.lineTo(136, 138);
+        ctx.lineTo(44, 138);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(90, 62, 22, Math.PI, 0, false);
+        ctx.stroke();
+        ctx.strokeStyle = "#34D399";
+        ctx.lineWidth = 11;
+        ctx.beginPath();
+        ctx.moveTo(72, 102);
+        ctx.lineTo(85, 115);
+        ctx.lineTo(110, 88);
+        ctx.stroke();
+        const appleIcon = document.getElementById("apple-touch-icon");
+        if (appleIcon) appleIcon.href = c.toDataURL("image/png");
+      }
     } catch (_) {}
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+        navigator.serviceWorker.register("./sw.js").then((reg) => {
+          try { reg.update(); } catch (_) {}
+        }).catch(() => {});
       });
     }
   })();
@@ -1104,7 +1108,7 @@
       const url = new URL(window.location.href);
       url.searchParams.set("_v", Date.now().toString());
       window.location.replace(url.toString());
-    } catch {
+    } catch (_) {
       window.location.reload();
     }
   }
@@ -1131,6 +1135,7 @@
     { name: "Ignitedigitalmedia", url: "" }
   ];
   let dbInstance = null;
+  let dbUnavailable = false;
   let orders = [];
   let orderSites = [];
   let mediaIndexMap = {};
@@ -1138,9 +1143,15 @@
   let pendingFormMedia = {};
   let pendingImportPayload = null;
   let activeObjectUrls = [];
+  function safeGetLS(key) {
+    try { return localStorage.getItem(key); } catch (_) { return null; }
+  }
+  function safeSetLS(key, val) {
+    try { localStorage.setItem(key, val); } catch (_) {}
+  }
   function loadSitesFromStorage() {
     try {
-      const raw = localStorage.getItem(SITES_KEY);
+      const raw = safeGetLS(SITES_KEY);
       orderSites = raw ? JSON.parse(raw) : [];
       if (!Array.isArray(orderSites) || orderSites.length === 0) {
         orderSites = JSON.parse(JSON.stringify(DEFAULT_SITES));
@@ -1151,13 +1162,13 @@
           }
         }
       }
-    } catch {
+    } catch (_) {
       orderSites = JSON.parse(JSON.stringify(DEFAULT_SITES));
     }
     saveSitesToStorage();
   }
   function saveSitesToStorage() {
-    localStorage.setItem(SITES_KEY, JSON.stringify(orderSites));
+    safeSetLS(SITES_KEY, JSON.stringify(orderSites));
   }
   function findSiteObj(siteName) {
     if (!siteName) return null;
@@ -1184,21 +1195,31 @@
     return s && s.url ? s.url.trim() : "";
   }
   function openMediaDB() {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       if (dbInstance) return resolve(dbInstance);
-      const req = indexedDB.open(DB_NAME, DB_VERSION);
-      req.onupgradeneeded = (e) => {
-        const db = e.target.result;
-        if (!db.objectStoreNames.contains(MEDIA_STORE)) {
-          db.createObjectStore(MEDIA_STORE, { keyPath: "id" });
-        }
-      };
-      req.onsuccess = (e) => { dbInstance = e.target.result; resolve(dbInstance); };
-      req.onerror = (e) => reject(e.target.error);
+      if (dbUnavailable || !("indexedDB" in window)) {
+        dbUnavailable = true;
+        return resolve(null);
+      }
+      try {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(MEDIA_STORE)) {
+            db.createObjectStore(MEDIA_STORE, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = (e) => { dbInstance = e.target.result; resolve(dbInstance); };
+        req.onerror = () => { dbUnavailable = true; resolve(null); };
+      } catch (_) {
+        dbUnavailable = true;
+        resolve(null);
+      }
     });
   }
   async function saveMediaRecord(orderId, slot, blob, fileName, mimeType) {
     const db = await openMediaDB();
+    if (!db) return;
     return new Promise((resolve, reject) => {
       const tx = db.transaction(MEDIA_STORE, "readwrite");
       tx.objectStore(MEDIA_STORE).put({
@@ -1216,6 +1237,7 @@
   }
   async function getMediaRecord(orderId, slot) {
     const db = await openMediaDB();
+    if (!db) return null;
     return new Promise((resolve, reject) => {
       const tx = db.transaction(MEDIA_STORE, "readonly");
       const req = tx.objectStore(MEDIA_STORE).get(`${orderId}_${slot}`);
@@ -1225,6 +1247,7 @@
   }
   async function deleteMediaRecord(orderId, slot) {
     const db = await openMediaDB();
+    if (!db) return;
     return new Promise((resolve, reject) => {
       const tx = db.transaction(MEDIA_STORE, "readwrite");
       tx.objectStore(MEDIA_STORE).delete(`${orderId}_${slot}`);
@@ -1237,6 +1260,7 @@
   }
   async function getAllMediaRecords() {
     const db = await openMediaDB();
+    if (!db) return [];
     return new Promise((resolve, reject) => {
       const tx = db.transaction(MEDIA_STORE, "readonly");
       const req = tx.objectStore(MEDIA_STORE).getAll();
@@ -1246,6 +1270,7 @@
   }
   async function clearAllMediaDB() {
     const db = await openMediaDB();
+    if (!db) return;
     return new Promise((resolve, reject) => {
       const tx = db.transaction(MEDIA_STORE, "readwrite");
       tx.objectStore(MEDIA_STORE).clear();
@@ -1266,16 +1291,16 @@
   }
   function loadOrdersFromStorage() {
     try {
-      const raw = localStorage.getItem(ORDERS_KEY);
+      const raw = safeGetLS(ORDERS_KEY);
       orders = raw ? JSON.parse(raw) : [];
       if (!Array.isArray(orders)) orders = [];
       for (const o of orders) {
         if (o.orderSite) ensureSiteExists(o.orderSite, o.orderSiteLink || "");
       }
-    } catch { orders = []; }
+    } catch (_) { orders = []; }
   }
   function saveOrdersToStorage() {
-    localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+    safeSetLS(ORDERS_KEY, JSON.stringify(orders));
   }
 
   /* =========================================================
@@ -1421,7 +1446,8 @@
   }
 
   function clearSmartPasteBox() {
-    document.getElementById("smartPasteInput").value = "";
+    const inp = document.getElementById("smartPasteInput");
+    if (inp) inp.value = "";
     setSmartStatus("");
   }
 
@@ -1487,7 +1513,7 @@
       }
       ta.focus();
       setSmartStatus("Clipboard empty ya permission blocked — box me long-press karke Paste karein.", "warn");
-    } catch {
+    } catch (_) {
       ta.focus();
       setSmartStatus("Browser ne direct paste block kiya — box me tap & Paste karein.", "warn");
     }
@@ -1513,7 +1539,8 @@
   }
 
   async function processSmartImageFile(file) {
-    if (document.getElementById("smartAttachScreenshotChk").checked) {
+    const attachChk = document.getElementById("smartAttachScreenshotChk");
+    if (attachChk && attachChk.checked) {
       pendingFormMedia["orderScreenshot"] = {
         action: "set",
         blob: file,
@@ -1540,7 +1567,7 @@
       }
       document.getElementById("smartPasteInput").value = text;
       runSmartTextAutoFill();
-    } catch (err) {
+    } catch (_) {
       setSmartStatus("Photo OCR ke liye internet chahiye (first time). Text paste offline kaam karta hai.", "warn");
       showToast("OCR unavailable offline — try pasting text");
     }
@@ -1580,14 +1607,6 @@
     return "";
   }
 
-  function extractMoneyNumber(str) {
-    if (!str) return null;
-    const m = str.match(/(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d{1,2})?)/i);
-    if (!m) return null;
-    const n = parseFloat(m[1].replace(/,/g, ""));
-    return isNaN(n) ? null : n;
-  }
-
   function runSmartTextAutoFill() {
     const raw = (document.getElementById("smartPasteInput").value || "").trim();
     if (!raw) {
@@ -1606,7 +1625,7 @@
       return true;
     };
 
-    // 1. Order No (Amazon 404-1234567-1234567, Flipkart OD..., or labeled)
+    // 1. Order No
     let orderNo = "";
     const amzId = raw.match(/\b\d{3}-\d{7}-\d{7}\b/);
     const fkId = raw.match(/\bOD\d{14,22}\b/i);
@@ -1658,7 +1677,7 @@
       filledCount++;
     }
 
-    // 5. Prices: Total Price, Less Price, Refund Amount
+    // 5. Prices
     let totalPrice = null, lessPrice = null, refundAmt = null;
     const totalLbl = raw.match(/(?:total\s*price|order\s*total|grand\s*total|paid\s*amount|total\s*amount|mrp|price|paid)\s*[:\-]?\s*(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d{1,2})?)/i);
     if (totalLbl) totalPrice = parseFloat(totalLbl[1].replace(/,/g, ""));
@@ -1670,10 +1689,14 @@
     if (refLbl) refundAmt = parseFloat(refLbl[1].replace(/,/g, ""));
 
     if (totalPrice === null) {
-      const allCurr = [...raw.matchAll(/(?:₹|rs\.?|inr)\s*([\d,]+(?:\.\d{1,2})?)/gi)]
-        .map(m => parseFloat(m[1].replace(/,/g, "")))
-        .filter(n => !isNaN(n) && n > 0 && n < 500000);
-      if (allCurr.length > 0) totalPrice = Math.max(...allCurr);
+      const currRe = /(?:₹|rs\.?|inr)\s*([\d,]+(?:\.\d{1,2})?)/gi;
+      const allCurr = [];
+      let m;
+      while ((m = currRe.exec(raw)) !== null) {
+        const n = parseFloat(m[1].replace(/,/g, ""));
+        if (!isNaN(n) && n > 0 && n < 500000) allCurr.push(n);
+      }
+      if (allCurr.length > 0) totalPrice = Math.max.apply(null, allCurr);
     }
     if (totalPrice !== null && !isNaN(totalPrice)) setField("f_totalPrice", totalPrice);
     if (lessPrice !== null && !isNaN(lessPrice)) setField("f_lessPrice", lessPrice);
@@ -1681,7 +1704,7 @@
       setField("f_lessPrice", Number((totalPrice - refundAmt).toFixed(2)));
     }
 
-    // 6. Dates (Order Date, Order Form, Delivery Form, Refund Form)
+    // 6. Dates
     const orderDateLbl = raw.match(/(?:order\s*date|ordered\s*on|order\s*placed(?:\s*on)?)\s*[:\-]?\s*([^\n]+)/i);
     const orderFormLbl = raw.match(/(?:order\s*form(?:\s*fill)?(?:\s*date)?)\s*[:\-]?\s*([^\n]+)/i);
     const delFormLbl = raw.match(/(?:delivery\s*form(?:\s*fill)?(?:\s*date)?)\s*[:\-]?\s*([^\n]+)/i);
@@ -1712,7 +1735,7 @@
     const medMatch = raw.match(/(?:mediator|med\s*name|mediator\s*name|agent|via)\s*[:\-]\s*([^\n,;]{2,40})/i);
     if (medMatch) setField("f_mediator", medMatch[1].trim());
 
-    // 9. Refund Period (Working Days)
+    // 9. Refund Period
     const daysMatch = raw.match(/(?:refund\s*period|refund\s*days|working\s*days|period)\s*[:\-]?\s*(\d{1,3})/i)
       || raw.match(/\b(\d{1,3})\s*(?:working\s*)?days\b/i);
     if (daysMatch) setField("f_refundPeriod", parseInt(daysMatch[1], 10));
@@ -1730,12 +1753,11 @@
     else if (/rating\s*only/i.test(raw)) setField("f_reviewStatus", "Rating Only");
     else if (/text\s*review/i.test(raw)) setField("f_reviewStatus", "Text Review");
 
-    // 12. Order Name (Product Name)
+    // 12. Order Name
     const prodLbl = raw.match(/(?:order\s*name|product\s*name|product|item\s*name|item)\s*[:\-]\s*([^\n]{3,120})/i);
     if (prodLbl) {
       setField("f_orderName", prodLbl[1].trim());
     } else {
-      // Heuristic for raw screenshot text: pick the best descriptive product line
       const ignoreRe = /^(order|amazon|flipkart|meesho|myntra|ajio|ship|deliver|arriving|total|subtotal|payment|invoice|view|track|buy|sold|return|qty|quantity|rs\.?|inr|₹|\d{1,2}\s+[a-z]{3})/i;
       const candLine = lines.find(l =>
         l.length >= 8 && l.length <= 110 &&
@@ -2219,7 +2241,7 @@
       updateNotificationUI();
       if (perm === "granted") { showToast("Notifications enabled!"); checkAndFireDueNotifications(true); }
       else showToast("Permission not granted");
-    } catch { showToast("Could not request notifications"); }
+    } catch (_) { showToast("Could not request notifications"); }
   }
   function sendTestNotification() {
     if (!("Notification" in window) || Notification.permission !== "granted") { requestNotifications(); return; }
@@ -2230,32 +2252,36 @@
     if (!("Notification" in window) || Notification.permission !== "granted") return;
     const todayStr = toISODate(getTodayLocal());
     let log = {};
-    try { log = JSON.parse(localStorage.getItem(NOTIF_LOG_KEY) || "{}"); } catch {}
+    try { log = JSON.parse(safeGetLS(NOTIF_LOG_KEY) || "{}"); } catch (_) {}
     for (const o of orders) {
       const info = getOrderRefundInfo(o);
       if (info.isCredited) continue;
       if (info.dueDateStr && info.daysDiff <= 0) {
         const key = `ref_${o.id}_${todayStr}`;
         if (force || !log[key]) {
-          new Notification(
-            info.daysDiff === 0 ? `Refund Due Today: ${o.orderName}` : `Refund Overdue: ${o.orderName}`,
-            { body: `${formatINR(info.refundAmount)} • ${o.orderNo} (${info.statusLabel})` }
-          );
+          try {
+            new Notification(
+              info.daysDiff === 0 ? `Refund Due Today: ${o.orderName}` : `Refund Overdue: ${o.orderName}`,
+              { body: `${formatINR(info.refundAmount)} • ${o.orderNo} (${info.statusLabel})` }
+            );
+          } catch (_) {}
           log[key] = true;
         }
       }
       if (info.deliveryFormNeedsAction && info.deliveryFormDaysDiff <= 0) {
         const key = `del_${o.id}_${todayStr}`;
         if (force || !log[key]) {
-          new Notification(
-            `Collabwishform Delivery Form: ${o.orderName}`,
-            { body: `6 days completed! Fill Delivery Confirmation Form for ${o.orderNo}.` }
-          );
+          try {
+            new Notification(
+              `Collabwishform Delivery Form: ${o.orderName}`,
+              { body: `6 days completed! Fill Delivery Confirmation Form for ${o.orderNo}.` }
+            );
+          } catch (_) {}
           log[key] = true;
         }
       }
     }
-    localStorage.setItem(NOTIF_LOG_KEY, JSON.stringify(log));
+    safeSetLS(NOTIF_LOG_KEY, JSON.stringify(log));
   }
 
   /* =========================================================
@@ -2391,7 +2417,7 @@
       reviewStatus: document.getElementById("f_reviewStatus").value.trim(),
       reviewLink: document.getElementById("f_reviewLink").value.trim(),
       refundCredited: document.getElementById("f_refundCredited").value,
-      createdAt: existingId ? (orders.find(o => o.id === existingId)?.createdAt || Date.now()) : Date.now(),
+      createdAt: existingId ? ((orders.find(o => o.id === existingId) || {}).createdAt || Date.now()) : Date.now(),
       updatedAt: Date.now()
     };
     if (existingId) {
@@ -2534,7 +2560,7 @@
       const ia = new Uint8Array(ab);
       for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
       return new Blob([ab], { type: mime });
-    } catch { return null; }
+    } catch (_) { return null; }
   }
   async function backupJSON() {
     showToast("Preparing full JSON backup (with photos & videos)...");
@@ -2683,7 +2709,7 @@
         if (normalized.orders.length === 0) { showToast("No valid order entries found in JSON"); return; }
         pendingImportPayload = normalized;
         openImportModal(file.name, normalized);
-      } catch { showToast("Invalid JSON file"); }
+      } catch (_) { showToast("Invalid JSON file"); }
     };
     reader.readAsText(file);
   }
@@ -2755,8 +2781,10 @@
   async function clearAllData() {
     if (!confirm("Delete ALL orders and ALL offline screenshots/videos?")) return;
     orders = [];
-    localStorage.removeItem(ORDERS_KEY);
-    localStorage.removeItem(NOTIF_LOG_KEY);
+    try {
+      localStorage.removeItem(ORDERS_KEY);
+      localStorage.removeItem(NOTIF_LOG_KEY);
+    } catch (_) {}
     await clearAllMediaDB();
     await renderAll();
     showToast("All data cleared");
@@ -2764,18 +2792,23 @@
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById("toast");
+    if (!el) return;
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
   }
   (async function boot() {
-    loadSitesFromStorage();
-    loadOrdersFromStorage();
-    populateOrderSiteDropdown("");
-    await openMediaDB();
-    await renderAll();
-    checkAndFireDueNotifications();
+    try {
+      loadSitesFromStorage();
+      loadOrdersFromStorage();
+      populateOrderSiteDropdown("");
+      await openMediaDB();
+      await renderAll();
+      checkAndFireDueNotifications();
+    } catch (err) {
+      console.error("Boot error:", err);
+    }
   })();
 </script>
 </body>
