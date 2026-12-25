@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,10 +33,6 @@
       --red-soft: #FEF2F2;
       --purple: #7C3AED;
       --purple-soft: #F5F3FF;
-      --pink: #DB2777;
-      --pink-soft: #FDF2F8;
-      --teal: #0D9488;
-      --teal-soft: #F0FDFA;
       --border: #E5E7EB;
       --radius-lg: 20px;
       --radius-md: 14px;
@@ -184,12 +181,10 @@
     .breakdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .breakdown-tile { padding: 14px; border-radius: var(--radius-md); cursor: pointer; transition: transform 0.12s ease; }
     .breakdown-tile:active { transform: scale(0.97); }
-    .tile-green  { background: #ECFDF5; color: #065F46; }
-    .tile-amber  { background: #FFFBEB; color: #92400E; }
-    .tile-blue   { background: #EFF6FF; color: #1E40AF; }
-    .tile-red    { background: #FEF2F2; color: #991B1B; }
-    .tile-purple { background: #F5F3FF; color: #5B21B6; }
-    .tile-pink   { background: #FDF2F8; color: #9D174D; }
+    .tile-green { background: #ECFDF5; color: #065F46; }
+    .tile-amber { background: #FFFBEB; color: #92400E; }
+    .tile-blue  { background: #EFF6FF; color: #1E40AF; }
+    .tile-red   { background: #FEF2F2; color: #991B1B; }
     .tile-count { font-size: 24px; font-weight: 800; line-height: 1.1; }
     .tile-title { font-size: 12px; font-weight: 600; margin-top: 4px; opacity: 0.9; }
     .dash-list-item {
@@ -209,20 +204,6 @@
     .dash-item-sub.due-urgent { color: var(--red); font-weight: 600; }
     .dash-item-sub.due-soon { color: var(--amber); font-weight: 600; }
     .dash-item-amount { font-size: 15px; font-weight: 800; white-space: nowrap; }
-    .dash-dates-card {
-      background: #F9FAFB;
-      border: 1px solid #EEF0F4;
-      border-radius: var(--radius-md);
-      padding: 12px;
-      margin-bottom: 10px;
-      cursor: pointer;
-    }
-    .dash-dates-card:last-child { margin-bottom: 0; }
-    .dash-dates-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .dash-dates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .dash-date-pill { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 9px; padding: 6px 8px; }
-    .dash-date-pill-lbl { font-size: 10px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; }
-    .dash-date-pill-val { font-size: 12px; font-weight: 700; color: var(--text); margin-top: 2px; }
     .mediator-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #F3F4F6; font-size: 14px; }
     .mediator-row:last-child { border-bottom: none; padding-bottom: 0; }
     .mediator-row:first-child { padding-top: 0; }
@@ -246,8 +227,6 @@
     .btn-soft { background: var(--input-bg); color: var(--text); }
     .btn-soft-blue { background: var(--blue-soft); color: var(--blue); }
     .btn-soft-purple { background: var(--purple-soft); color: var(--purple); }
-    .btn-soft-pink { background: var(--pink-soft); color: var(--pink); }
-    .btn-soft-teal { background: var(--teal-soft); color: var(--teal); }
     .btn-soft-red { background: var(--red-soft); color: var(--red); }
     .btn-soft-amber { background: var(--amber-soft); color: var(--amber); }
     .btn-sm { width: auto; padding: 8px 13px; font-size: 13px; border-radius: 11px; }
@@ -264,8 +243,6 @@
     .pill.active { background: #111827; color: #FFFFFF; }
     .orders-count { font-size: 13px; color: var(--text-secondary); font-weight: 600; margin-bottom: 10px; }
     .order-card { background: var(--card); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px; }
-    .order-card.review-done-card { border-left: 4px solid var(--green); }
-    .order-card.video-todo-card { border-left: 4px solid var(--pink); }
     .order-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
     .order-top-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
     .platform-badge { background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
@@ -282,9 +259,6 @@
     .badge-credited { background: var(--green-soft); color: var(--green-dark); }
     .badge-review  { background: var(--blue-soft); color: var(--blue); }
     .badge-delivery { background: var(--purple-soft); color: var(--purple); }
-    .badge-video   { background: var(--pink-soft); color: var(--pink); }
-    .badge-submitted { background: #DCFCE7; color: #166534; }
-    .badge-return  { background: var(--teal-soft); color: var(--teal); }
     .due-text { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
     .due-text.overdue { color: var(--red); }
     .due-text.today { color: #C2410C; }
@@ -387,55 +361,6 @@
       transition: border-color 0.15s ease, background 0.15s ease;
     }
     .form-control:focus { background: #FFFFFF; border-color: var(--blue); }
-    .check-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      padding: 11px 12px;
-      border-radius: 12px;
-      margin-bottom: 10px;
-      cursor: pointer;
-    }
-    .check-card input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--blue);
-      flex-shrink: 0;
-    }
-    .check-card-title { font-size: 14px; font-weight: 700; color: var(--text); }
-    .check-card-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
-    .radio-seg {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .radio-pill {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 1.5px solid #E2E8F0;
-      background: #F8FAFC;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-    .radio-pill input { accent-color: var(--blue); }
-    .radio-pill.selected { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
-    .sub-box {
-      background: #F8FAFC;
-      border: 1px dashed #CBD5E1;
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: -4px;
-      margin-bottom: 12px;
-    }
     .site-select-row { display: flex; gap: 8px; align-items: center; }
     .site-link-card {
       margin-top: 8px;
@@ -478,9 +403,8 @@
       cursor: pointer;
     }
     .media-pick-btn.camera { background: var(--blue-soft); border-color: #BFDBFE; color: var(--blue); }
-    .media-preview-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    .media-preview-box { display: flex; align-items: center; gap: 10px; background: #FFFFFF; padding: 8px; border-radius: 10px; border: 1px solid #E5E7EB; }
-    .media-thumb { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; background: #E5E7EB; flex-shrink: 0; cursor: pointer; }
+    .media-preview-box { margin-top: 10px; display: flex; align-items: center; gap: 10px; background: #FFFFFF; padding: 8px; border-radius: 10px; border: 1px solid #E5E7EB; }
+    .media-thumb { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; background: #E5E7EB; flex-shrink: 0; }
     .hidden-input { display: none; }
     .bottom-nav {
       position: fixed;
@@ -576,10 +500,9 @@
       padding: calc(16px + var(--safe-top)) 16px calc(20px + var(--safe-bottom));
     }
     .lightbox.open { display: flex; }
-    .lightbox-top { display: flex; justify-content: space-between; align-items: center; color: #fff; gap: 8px; }
-    .lightbox-content { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 12px 0; position: relative; }
-    .lightbox-content img, .lightbox-content video { max-width: 100%; max-height: 72vh; border-radius: 12px; object-fit: contain; }
-    .lightbox-nav-row { display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .lightbox-top { display: flex; justify-content: space-between; align-items: center; color: #fff; }
+    .lightbox-content { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 12px 0; }
+    .lightbox-content img, .lightbox-content video { max-width: 100%; max-height: 75vh; border-radius: 12px; object-fit: contain; }
     .toast {
       position: fixed;
       top: calc(16px + var(--safe-top));
@@ -604,11 +527,9 @@
     .detail-row:last-child { border-bottom: none; }
     .detail-key { color: var(--text-secondary); flex-shrink: 0; }
     .detail-val { font-weight: 700; text-align: right; word-break: break-word; }
-    .detail-media-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .detail-media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .detail-media-card { background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px; text-align: center; cursor: pointer; }
     .detail-media-card.empty { opacity: 0.5; cursor: default; }
-    .detail-thumbs-strip { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
-    .detail-mini-thumb { width: 38px; height: 38px; border-radius: 6px; object-fit: cover; border: 1px solid #D1D5DB; }
     .site-manage-item {
       display: flex;
       justify-content: space-between;
@@ -660,9 +581,7 @@
       </button>
     </div>
   </header>
-
   <div id="reminderBannerContainer"></div>
-
   <!-- VIEW 1: DASHBOARD -->
   <section id="view-dashboard" class="view active">
     <div class="hero-card">
@@ -680,7 +599,6 @@
         </div>
       </div>
     </div>
-
     <div class="stats-row-3">
       <div class="mini-stat">
         <div class="mini-stat-label">Total Orders</div>
@@ -695,62 +613,35 @@
         <div class="mini-stat-val" id="dashTotalLess">₹0</div>
       </div>
     </div>
-
     <div class="card">
-      <h2 class="section-label">Status & Review Breakdown</h2>
+      <h2 class="section-label">Status Breakdown</h2>
       <div class="breakdown-grid">
-        <div class="breakdown-tile tile-green" onclick="jumpToFilter('reviewSubmitted')">
-          <div class="tile-count" id="dashReviewSubmittedCount">0</div>
-          <div class="tile-title">Review Submitted</div>
-        </div>
-        <div class="breakdown-tile tile-pink" onclick="jumpToFilter('videoTodo')">
-          <div class="tile-count" id="dashVideoTodoCount">0</div>
-          <div class="tile-title">Video Banani Hai</div>
+        <div class="breakdown-tile tile-green" onclick="jumpToFilter('all')">
+          <div class="tile-count" id="dashLiveReviews">0</div>
+          <div class="tile-title">Live Reviews</div>
         </div>
         <div class="breakdown-tile tile-amber" onclick="jumpToFilter('pending')">
           <div class="tile-count" id="dashPendingReview">0</div>
           <div class="tile-title">Pending Refunds</div>
         </div>
-        <div class="breakdown-tile tile-red" onclick="jumpToFilter('late')">
-          <div class="tile-count" id="dashLateCount">0</div>
-          <div class="tile-title">Late / Overdue Refunds</div>
-        </div>
-        <div class="breakdown-tile tile-purple" onclick="jumpToFilter('reviewDue')">
-          <div class="tile-count" id="dashReviewDueCount">0</div>
-          <div class="tile-title">Pending Review (Received)</div>
-        </div>
         <div class="breakdown-tile tile-blue" onclick="jumpToFilter('credited')">
           <div class="tile-count" id="dashCreditedCount">0</div>
-          <div class="tile-title">Refund Credited</div>
+          <div class="tile-title">Credited</div>
+        </div>
+        <div class="breakdown-tile tile-red" onclick="jumpToFilter('late')">
+          <div class="tile-count" id="dashLateCount">0</div>
+          <div class="tile-title">Late Refunds</div>
         </div>
       </div>
     </div>
-
-    <!-- NEW: Order Form, Delivery Form, Refund Form Dates on Dashboard -->
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h2 class="section-label" style="margin:0;">Orders & Form Dates Summary</h2>
-        <button class="btn btn-sm btn-soft-blue" style="padding:4px 10px; font-size:11px;" onclick="jumpToFilter('all')">View All ›</button>
-      </div>
-      <div id="dashOrderDatesList"></div>
-    </div>
-
-    <!-- NEW: Video Banani Hai Quick List on Dashboard -->
-    <div class="card" id="dashVideoTodoCard" style="display:none;">
-      <h2 class="section-label">🎥 Pending Video Reviews (Video Banani Hai)</h2>
-      <div id="dashVideoTodoList"></div>
-    </div>
-
     <div class="card">
       <h2 class="section-label">Upcoming / Due Refunds</h2>
       <div id="dashUpcomingList"></div>
     </div>
-
     <div class="card">
       <h2 class="section-label">Mediator-Wise Pending</h2>
       <div id="dashMediatorList"></div>
     </div>
-
     <div class="card">
       <h2 class="section-label">Export, Cache & Universal JSON Backup</h2>
       <div style="display:flex; flex-direction:column; gap:10px;">
@@ -776,7 +667,6 @@
       </div>
     </div>
   </section>
-
   <!-- VIEW 2: ORDERS LIST -->
   <section id="view-orders" class="view">
     <div class="search-sort-row">
@@ -787,32 +677,27 @@
       <select id="sortSelect" class="sort-select" onchange="renderOrders()">
         <option value="orderDateDesc">Order: Newest</option>
         <option value="orderDateAsc">Order: Oldest</option>
-        <option value="dueDateAsc">Refund Due: Soonest</option>
+        <option value="dueDateAsc">Due: Soonest</option>
         <option value="amountDesc">Amount: High</option>
       </select>
     </div>
     <div class="filter-pills" id="filterPills">
       <button class="pill active" data-filter="all" onclick="setFilter('all')">All</button>
-      <button class="pill" data-filter="videoTodo" onclick="setFilter('videoTodo')">🎥 Video Banani Hai</button>
-      <button class="pill" data-filter="reviewDue" onclick="setFilter('reviewDue')">✍️ Review Pending</button>
-      <button class="pill" data-filter="reviewSubmitted" onclick="setFilter('reviewSubmitted')">✅ Review Submitted</button>
-      <button class="pill" data-filter="deliveryDue" onclick="setFilter('deliveryDue')">📦 Delivery Form Due</button>
-      <button class="pill" data-filter="returnWindow" onclick="setFilter('returnWindow')">⏳ Return Window</button>
       <button class="pill" data-filter="pending" onclick="setFilter('pending')">Pending Refund</button>
-      <button class="pill" data-filter="today" onclick="setFilter('today')">Refund Due Today</button>
-      <button class="pill" data-filter="late" onclick="setFilter('late')">Overdue Refund</button>
+      <button class="pill" data-filter="deliveryDue" onclick="setFilter('deliveryDue')">Delivery Form Due</button>
+      <button class="pill" data-filter="today" onclick="setFilter('today')">Due Today</button>
+      <button class="pill" data-filter="late" onclick="setFilter('late')">Overdue</button>
       <button class="pill" data-filter="credited" onclick="setFilter('credited')">Refund Credited</button>
     </div>
     <div class="orders-count" id="ordersCountLabel">0 orders</div>
     <div id="ordersListContainer"></div>
   </section>
-
   <!-- VIEW 3: REMINDERS & ALERTS -->
   <section id="view-reminders" class="view">
     <div class="card">
-      <h2 class="section-label">All Deadlines & Local Notifications</h2>
+      <h2 class="section-label">Refund & Delivery Notifications</h2>
       <p style="font-size:13px; color:var(--text-secondary); margin:0 0 12px;">
-        Refund timeline end, Delivery Form date, Order Receive + 2-day Review alert, aur Return Window Closed date par notifications paayein.
+        Get alerted for working-day refund deadlines and Collabwishform 6-day Delivery Confirmation Form reminders.
       </p>
       <div class="btn-grid-2">
         <button class="btn btn-primary" id="enableNotifBtn" onclick="requestNotifications()">Enable Notifications</button>
@@ -820,43 +705,23 @@
       </div>
       <div id="notifStatusNote" style="font-size:12px; color:var(--text-secondary); margin-top:8px;"></div>
     </div>
-
     <div class="card">
-      <h2 class="section-label">✍️ Review Alerts (2 Days After Order Received)</h2>
-      <div id="remReview2DayList"></div>
-    </div>
-
-    <div class="card">
-      <h2 class="section-label">🎥 Video Reviews Pending (Video Banani Hai)</h2>
-      <div id="remVideoTodoList"></div>
-    </div>
-
-    <div class="card">
-      <h2 class="section-label">📦 Delivery Form Notifications</h2>
+      <h2 class="section-label">Collabwishform: Delivery Confirmation Form (6-Day Alert)</h2>
       <div id="remDeliveryFormList"></div>
     </div>
-
     <div class="card">
-      <h2 class="section-label">⏳ Return Window Closing / Closed Alerts</h2>
-      <div id="remReturnWindowList"></div>
-    </div>
-
-    <div class="card">
-      <h2 class="section-label">🚨 Overdue Refunds (Timeline Ended)</h2>
+      <h2 class="section-label">Overdue Refunds</h2>
       <div id="remOverdueList"></div>
     </div>
-
     <div class="card">
-      <h2 class="section-label">📅 Refunds Due Today & Next 5 Days</h2>
+      <h2 class="section-label">Refunds Due Today & Next 5 Days</h2>
       <div id="remUpcomingList"></div>
     </div>
-
     <div class="card">
       <h2 class="section-label">Pending Refund Form Date</h2>
       <div id="remMissingFormList"></div>
     </div>
   </section>
-
   <!-- VIEW 4: ADD / EDIT ORDER -->
   <section id="view-add" class="view">
     <div class="form-summary-bar">
@@ -865,11 +730,10 @@
         <div class="summary-bar-amount" id="formAutoRefund">₹0</div>
       </div>
       <div>
-        <div class="summary-bar-label" style="text-align:right;">Refund Timeline End</div>
+        <div class="summary-bar-label" style="text-align:right;">Expected Refund Date</div>
         <div class="summary-bar-date" id="formExpectedDate">—</div>
       </div>
     </div>
-
     <!-- SMART AUTO-FILL CARD (PHOTO OCR + PASTE) -->
     <div class="card smart-fill-card">
       <div class="smart-fill-header">
@@ -898,14 +762,12 @@
       </div>
       <label class="smart-attach-row">
         <input type="checkbox" id="smartAttachScreenshotChk" checked />
-        <span>Scanned / pasted photo ko Order Screenshots me bhi attach karein</span>
+        <span>Scanned / pasted photo ko Order Screenshot me bhi attach karein</span>
       </label>
       <div class="smart-status" id="smartFillStatus"></div>
     </div>
-
     <form id="orderForm" onsubmit="saveOrderForm(event)">
       <input type="hidden" id="editOrderId" />
-
       <div class="card">
         <h2 class="section-label">Order Details</h2>
         <div class="form-group">
@@ -918,7 +780,7 @@
         </div>
         <div class="form-group">
           <label class="form-label" for="f_orderDate">3. Order Date *</label>
-          <input type="date" id="f_orderDate" class="form-control" required onchange="onOrderDateChanged()" />
+          <input type="date" id="f_orderDate" class="form-control" required onchange="updateFormSiteInfo()" />
         </div>
         <div class="form-group">
           <label class="form-label" for="f_orderNo">4. Order No *</label>
@@ -939,7 +801,6 @@
           </div>
         </div>
       </div>
-
       <div class="card">
         <h2 class="section-label">Platform, Site & Mediator</h2>
         <div class="form-group">
@@ -964,6 +825,7 @@
             </select>
             <button type="button" class="btn btn-sm btn-soft-blue" style="white-space:nowrap; padding:12px;" onclick="openSiteManagerModal()">+ Add Site</button>
           </div>
+          <!-- Inline Site Link box right next to Order Site -->
           <div class="site-link-card" id="siteLinkCard" style="display:none;">
             <div class="site-link-header">
               <span style="font-size:12px; font-weight:700; color:var(--text-secondary);">Site Link (<span id="siteLinkLabelName"></span>)</span>
@@ -981,242 +843,115 @@
           <input type="text" id="f_mediator" class="form-control" placeholder="e.g. Komal Sharma / Direct" />
         </div>
       </div>
-
-      <!-- NEW: FORM REQUIREMENTS, DATES & RETURN WINDOW -->
       <div class="card">
-        <h2 class="section-label">Form Requirements, Dates & Refund Timeline</h2>
-
-        <!-- Checkbox 1: No Order Form Required -->
-        <label class="check-card">
-          <input type="checkbox" id="f_noOrderFormRequired" onchange="toggleFormRequirementUI()" />
-          <div>
-            <div class="check-card-title">No Order Form Required</div>
-            <div class="check-card-sub">Is order ke liye Order Form fill karne ki zarurat nahi hai</div>
-          </div>
-        </label>
-
-        <div class="form-group" id="orderFormDateGroup">
+        <h2 class="section-label">Dates & Refund Timeline (Working Days)</h2>
+        <div class="form-group">
           <label class="form-label" for="f_orderFormDate">11. Order Form Fill Date</label>
           <input type="date" id="f_orderFormDate" class="form-control" />
         </div>
-
-        <!-- Checkbox 2: Delivery Form Required + Notification Date -->
-        <label class="check-card">
-          <input type="checkbox" id="f_deliveryFormRequired" onchange="onDeliveryFormReqToggled()" />
-          <div>
-            <div class="check-card-title">Delivery Form Required</div>
-            <div class="check-card-sub">Tick karein aur Delivery Form bharne ke liye Notification Date set karein</div>
-          </div>
-        </label>
-
-        <div class="sub-box" id="deliveryNotifDateGroup" style="display:none;">
-          <div class="form-group">
-            <label class="form-label" for="f_deliveryNotifDate">🔔 Delivery Form Notification Date</label>
-            <input type="date" id="f_deliveryNotifDate" class="form-control" style="background:#fff;" onchange="updateFormSiteInfo()" />
-            <div style="font-size:11px; color:var(--text-secondary); margin-top:4px;">
-              Jab tak Delivery Form Fill Date khali rahegi, is set date par notification & alert aayega.
-            </div>
-          </div>
-        </div>
-
         <div class="form-group">
-          <label class="form-label" for="f_deliveryFormDate">12. Delivery Form Fill Date (Filled On)</label>
+          <label class="form-label" for="f_deliveryFormDate">12. Delivery Form Fill Date</label>
           <input type="date" id="f_deliveryFormDate" class="form-control" onchange="updateFormSiteInfo()" />
         </div>
-
-        <!-- Order Received Checkbox + 2 Days Review Alert -->
-        <label class="check-card">
-          <input type="checkbox" id="f_orderReceived" onchange="onOrderReceivedToggled()" />
-          <div>
-            <div class="check-card-title">📦 Order Received</div>
-            <div class="check-card-sub">Tick karne par receive date ke ठीक 2 din baad Review dene ka alert & notification aayega</div>
-          </div>
-        </label>
-
-        <div class="sub-box" id="orderReceivedDateGroup" style="display:none;">
-          <div class="btn-grid-2">
-            <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label" for="f_orderReceivedDate">Received Date</label>
-              <input type="date" id="f_orderReceivedDate" class="form-control" style="background:#fff;" onchange="updateReviewDuePreview()" />
-            </div>
-            <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label">Review Alert (+2 Days)</label>
-              <div id="reviewAlertCalcPreview" style="padding:12px; border-radius:12px; background:#EFF6FF; color:#1E40AF; font-weight:700; font-size:13px; text-align:center;">—</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Return Window Closed Date -->
         <div class="form-group">
-          <label class="form-label" for="f_returnWindowDate">13. Return Window Closed Date (🔔 Notification)</label>
-          <input type="date" id="f_returnWindowDate" class="form-control" />
-          <div style="font-size:11px; color:var(--text-secondary); margin-top:4px;">
-            Return window band hone ki date aane par notification aur Refund Form bharne ka alert dikhega.
-          </div>
-        </div>
-
-        <!-- Refund Form Date & Timeline -->
-        <div class="form-group">
-          <label class="form-label" for="f_refundFormDate">14. Refund Form Fill Date</label>
+          <label class="form-label" for="f_refundFormDate">13. Refund Form Fill Date</label>
           <input type="date" id="f_refundFormDate" class="form-control" onchange="updateFormLiveCalc()" oninput="updateFormLiveCalc()" />
         </div>
-        <div class="btn-grid-2">
-          <div class="form-group">
-            <label class="form-label" for="f_refundPeriod">15. Refund Timeline (Days)</label>
-            <input type="number" min="0" id="f_refundPeriod" class="form-control" placeholder="e.g. 15" oninput="updateFormLiveCalc()" />
+        <div class="form-group">
+          <label class="form-label" for="f_refundPeriod">14. Refund Period (Working Days — Mon to Fri)</label>
+          <input type="number" min="0" id="f_refundPeriod" class="form-control" placeholder="e.g. 20" oninput="updateFormLiveCalc()" />
+          <div style="font-size:11px; color:var(--text-secondary); margin-top:4px;">
+            Weekends (Saturday & Sunday) are automatically skipped when calculating the refund end date.
           </div>
-          <div class="form-group">
-            <label class="form-label" for="f_refundDayType">Timeline Type</label>
-            <select id="f_refundDayType" class="form-control" onchange="updateFormLiveCalc()">
-              <option value="working">Working Days (Mon–Fri)</option>
-              <option value="calendar">All Calendar Days</option>
-            </select>
-          </div>
-        </div>
-        <div style="font-size:11px; color:var(--text-secondary); margin-top:-6px;">
-          Refund Form Fill Date ke jitne din baad timeline khatam hogi, us din automatic notification & alert aayega.
         </div>
       </div>
-
-      <!-- NEW: REVIEW OPTIONS (WITH VIDEO / WITHOUT VIDEO + SUBMITTED) -->
       <div class="card">
-        <h2 class="section-label">Review Type (Video / Without Video) & Refund Status</h2>
-
+        <h2 class="section-label">Review & Refund Status</h2>
         <div class="form-group">
-          <label class="form-label">16. Review Video Option</label>
-          <div class="radio-seg">
-            <label class="radio-pill selected" id="pillWithoutVideo">
-              <input type="radio" name="reviewVideoMode" id="f_revWithoutVideo" value="without_video" checked onchange="syncVideoModePills()" />
-              <span>🖼️ Without Video</span>
-            </label>
-            <label class="radio-pill" id="pillWithVideo">
-              <input type="radio" name="reviewVideoMode" id="f_revWithVideo" value="with_video" onchange="syncVideoModePills()" />
-              <span>🎥 With Video</span>
-            </label>
-          </div>
-          <div id="videoTodoHint" style="display:none; margin-top:8px; padding:9px 12px; border-radius:10px; background:var(--pink-soft); color:var(--pink); font-size:12px; font-weight:600;">
-            🎥 Is order ki Review Video banani hai — jab tak Review Submit ya Video attach nahi hoti, yeh "Video Banani Hai" list me dikhega.
-          </div>
-        </div>
-
-        <label class="check-card">
-          <input type="checkbox" id="f_reviewSubmitted" onchange="syncVideoModePills()" />
-          <div>
-            <div class="check-card-title">✅ Review Submitted</div>
-            <div class="check-card-sub">Review submit ho chuka hai (Review Submitted wale orders alag tab me dikhenge)</div>
-          </div>
-        </label>
-
-        <div class="form-group">
-          <label class="form-label" for="f_reviewStatus">17. Review / Rating Note (Optional)</label>
-          <input type="text" id="f_reviewStatus" list="reviewOptions" class="form-control" placeholder="e.g. Live Review / 5 Star Rating" />
+          <label class="form-label" for="f_reviewStatus">15. Review / Rating / Live Review</label>
+          <input type="text" id="f_reviewStatus" list="reviewOptions" class="form-control" placeholder="e.g. Text + Photo Review" />
           <datalist id="reviewOptions">
+            <option value="Text Review"></option>
             <option value="Text + Photo Review"></option>
             <option value="Text + Video Review"></option>
-            <option value="Text Review"></option>
             <option value="Rating Only"></option>
             <option value="Live Review"></option>
             <option value="Pending Review"></option>
           </datalist>
         </div>
         <div class="form-group">
-          <label class="form-label" for="f_reviewLink">18. Review Link (URL)</label>
+          <label class="form-label" for="f_reviewLink">16. Review Link (URL)</label>
           <input type="url" id="f_reviewLink" class="form-control" placeholder="https://..." />
         </div>
         <div class="form-group">
-          <label class="form-label" for="f_refundCredited">19. Refund Credited</label>
+          <label class="form-label" for="f_refundCredited">17. Refund Credited</label>
           <select id="f_refundCredited" class="form-control">
             <option value="No">No (Pending)</option>
             <option value="Yes">Yes (Credited)</option>
           </select>
         </div>
       </div>
-
-      <!-- MULTIPLE PHOTOS & VIDEO ATTACHMENTS -->
       <div class="card">
-        <h2 class="section-label">Multiple Photos & Video Attachments (Offline Saved)</h2>
-        <p style="font-size:12px; color:var(--text-secondary); margin:-4px 0 12px;">
-          Har section me aap ek ya ek se zyada (multiple) photos attach kar sakte hain.
-        </p>
-
+        <h2 class="section-label">Screenshots & Video (Offline Saved)</h2>
         <div class="media-slot" id="slot-orderScreenshot">
           <div class="media-slot-header">
-            <span class="media-slot-title">Order Photos / Screenshots</span>
+            <span class="media-slot-title">Order Screenshot</span>
             <span class="media-slot-status" id="status-orderScreenshot">Not attached</span>
           </div>
           <div class="media-btn-row">
-            <button type="button" class="media-pick-btn camera" onclick="triggerMediaInput('orderScreenshot', true)">📷 Add Camera Photo</button>
-            <button type="button" class="media-pick-btn" onclick="triggerMediaInput('orderScreenshot', false)">🖼️ Add Multiple Photos</button>
+            <button type="button" class="media-pick-btn camera" onclick="triggerMediaInput('orderScreenshot', true)">📷 Camera</button>
+            <button type="button" class="media-pick-btn" onclick="triggerMediaInput('orderScreenshot', false)">🖼️ Gallery / File</button>
           </div>
           <input type="file" id="cam-orderScreenshot" accept="image/*" capture="environment" class="hidden-input" onchange="handleMediaSelected(event, 'orderScreenshot')" />
-          <input type="file" id="gal-orderScreenshot" accept="image/*" multiple class="hidden-input" onchange="handleMediaSelected(event, 'orderScreenshot')" />
-          <div class="media-preview-list" id="preview-orderScreenshot"></div>
+          <input type="file" id="gal-orderScreenshot" accept="image/*" class="hidden-input" onchange="handleMediaSelected(event, 'orderScreenshot')" />
+          <div id="preview-orderScreenshot"></div>
         </div>
-
         <div class="media-slot" id="slot-deliveryScreenshot">
           <div class="media-slot-header">
-            <span class="media-slot-title">Delivery / Product Photos</span>
+            <span class="media-slot-title">Delivery Screenshot</span>
             <span class="media-slot-status" id="status-deliveryScreenshot">Not attached</span>
           </div>
           <div class="media-btn-row">
-            <button type="button" class="media-pick-btn camera" onclick="triggerMediaInput('deliveryScreenshot', true)">📷 Add Camera Photo</button>
-            <button type="button" class="media-pick-btn" onclick="triggerMediaInput('deliveryScreenshot', false)">🖼️ Add Multiple Photos</button>
+            <button type="button" class="media-pick-btn camera" onclick="triggerMediaInput('deliveryScreenshot', true)">📷 Camera</button>
+            <button type="button" class="media-pick-btn" onclick="triggerMediaInput('deliveryScreenshot', false)">🖼️ Gallery / File</button>
           </div>
           <input type="file" id="cam-deliveryScreenshot" accept="image/*" capture="environment" class="hidden-input" onchange="handleMediaSelected(event, 'deliveryScreenshot')" />
-          <input type="file" id="gal-deliveryScreenshot" accept="image/*" multiple class="hidden-input" onchange="handleMediaSelected(event, 'deliveryScreenshot')" />
-          <div class="media-preview-list" id="preview-deliveryScreenshot"></div>
+          <input type="file" id="gal-deliveryScreenshot" accept="image/*" class="hidden-input" onchange="handleMediaSelected(event, 'deliveryScreenshot')" />
+          <div id="preview-deliveryScreenshot"></div>
         </div>
-
         <div class="media-slot" id="slot-reviewScreenshot">
           <div class="media-slot-header">
-            <span class="media-slot-title">Review Photos / Screenshots</span>
+            <span class="media-slot-title">Review Screenshot</span>
             <span class="media-slot-status" id="status-reviewScreenshot">Not attached</span>
           </div>
           <div class="media-btn-row">
-            <button type="button" class="media-pick-btn camera" onclick="triggerMediaInput('reviewScreenshot', true)">📷 Add Camera Photo</button>
-            <button type="button" class="media-pick-btn" onclick="triggerMediaInput('reviewScreenshot', false)">🖼️ Add Multiple Photos</button>
+            <button type="button" class="media-pick-btn camera" onclick="triggerMediaInput('reviewScreenshot', true)">📷 Camera</button>
+            <button type="button" class="media-pick-btn" onclick="triggerMediaInput('reviewScreenshot', false)">🖼️ Gallery / File</button>
           </div>
           <input type="file" id="cam-reviewScreenshot" accept="image/*" capture="environment" class="hidden-input" onchange="handleMediaSelected(event, 'reviewScreenshot')" />
-          <input type="file" id="gal-reviewScreenshot" accept="image/*" multiple class="hidden-input" onchange="handleMediaSelected(event, 'reviewScreenshot')" />
-          <div class="media-preview-list" id="preview-reviewScreenshot"></div>
+          <input type="file" id="gal-reviewScreenshot" accept="image/*" class="hidden-input" onchange="handleMediaSelected(event, 'reviewScreenshot')" />
+          <div id="preview-reviewScreenshot"></div>
         </div>
-
-        <div class="media-slot" id="slot-extraPhotos">
-          <div class="media-slot-header">
-            <span class="media-slot-title">Extra / Refund Form Photos</span>
-            <span class="media-slot-status" id="status-extraPhotos">Not attached</span>
-          </div>
-          <div class="media-btn-row">
-            <button type="button" class="media-pick-btn camera" onclick="triggerMediaInput('extraPhotos', true)">📷 Add Camera Photo</button>
-            <button type="button" class="media-pick-btn" onclick="triggerMediaInput('extraPhotos', false)">🖼️ Add Multiple Photos</button>
-          </div>
-          <input type="file" id="cam-extraPhotos" accept="image/*" capture="environment" class="hidden-input" onchange="handleMediaSelected(event, 'extraPhotos')" />
-          <input type="file" id="gal-extraPhotos" accept="image/*" multiple class="hidden-input" onchange="handleMediaSelected(event, 'extraPhotos')" />
-          <div class="media-preview-list" id="preview-extraPhotos"></div>
-        </div>
-
         <div class="media-slot" id="slot-reviewVideo">
           <div class="media-slot-header">
-            <span class="media-slot-title">Review Video(s)</span>
+            <span class="media-slot-title">Review Video</span>
             <span class="media-slot-status" id="status-reviewVideo">Not attached</span>
           </div>
           <div class="media-btn-row">
             <button type="button" class="media-pick-btn camera" onclick="triggerMediaInput('reviewVideo', true)">🎥 Camera Video</button>
-            <button type="button" class="media-pick-btn" onclick="triggerMediaInput('reviewVideo', false)">🎞️ Gallery Video(s)</button>
+            <button type="button" class="media-pick-btn" onclick="triggerMediaInput('reviewVideo', false)">🎞️ Gallery / File</button>
           </div>
           <input type="file" id="cam-reviewVideo" accept="video/*" capture="environment" class="hidden-input" onchange="handleMediaSelected(event, 'reviewVideo')" />
-          <input type="file" id="gal-reviewVideo" accept="video/*" multiple class="hidden-input" onchange="handleMediaSelected(event, 'reviewVideo')" />
-          <div class="media-preview-list" id="preview-reviewVideo"></div>
+          <input type="file" id="gal-reviewVideo" accept="video/*" class="hidden-input" onchange="handleMediaSelected(event, 'reviewVideo')" />
+          <div id="preview-reviewVideo"></div>
         </div>
       </div>
-
       <div class="btn-grid-2" style="margin-bottom: 16px;">
         <button type="button" class="btn btn-soft" onclick="cancelOrderForm()">Cancel</button>
         <button type="submit" class="btn btn-primary" id="submitOrderBtn">Save Order</button>
       </div>
     </form>
   </section>
-
   <!-- Bottom Tab Navigation -->
   <nav class="bottom-nav">
     <button class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
@@ -1238,7 +973,6 @@
     </button>
   </nav>
 </div>
-
 <!-- Order Detail Modal -->
 <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeDetailModal()">
   <div class="modal-sheet">
@@ -1249,7 +983,6 @@
     <div id="detailModalBody"></div>
   </div>
 </div>
-
 <!-- Add / Manage Order Sites Modal -->
 <div class="modal-backdrop" id="siteManagerModal" onclick="if(event.target===this) closeSiteManagerModal()">
   <div class="modal-sheet">
@@ -1275,7 +1008,6 @@
     </div>
   </div>
 </div>
-
 <!-- Universal JSON Import Modal -->
 <div class="modal-backdrop" id="importModal" onclick="if(event.target===this) closeImportModal()">
   <div class="modal-sheet">
@@ -1286,29 +1018,19 @@
     <div id="importModalBody"></div>
   </div>
 </div>
-
-<!-- Fullscreen Media Lightbox (Supports Multiple Files per Slot) -->
+<!-- Fullscreen Media Lightbox -->
 <div class="lightbox" id="mediaLightbox">
   <div class="lightbox-top">
-    <strong id="lightboxTitle" style="font-size:14px;">Attachment</strong>
+    <strong id="lightboxTitle">Attachment</strong>
     <div style="display:flex; gap:10px; align-items:center;">
       <a id="lightboxDownload" class="btn btn-sm btn-soft-blue" download="attachment" style="text-decoration:none;">Download</a>
       <button class="close-btn" onclick="closeLightbox()" style="background:#374151; color:#fff;">×</button>
     </div>
   </div>
   <div class="lightbox-content" id="lightboxContent"></div>
-  <div>
-    <div class="lightbox-nav-row" id="lightboxNavRow" style="display:none;">
-      <button type="button" class="btn btn-sm btn-soft" onclick="stepLightbox(-1)">‹ Prev</button>
-      <span id="lightboxCounter" style="color:#fff; font-size:13px; font-weight:700;">1 / 1</span>
-      <button type="button" class="btn btn-sm btn-soft" onclick="stepLightbox(1)">Next ›</button>
-    </div>
-    <div style="text-align:center; color:#9CA3AF; font-size:12px;" id="lightboxMeta"></div>
-  </div>
+  <div style="text-align:center; color:#9CA3AF; font-size:12px;" id="lightboxMeta"></div>
 </div>
-
 <div class="toast" id="toast"></div>
-
 <script>
   /* =========================================================
      1. iPHONE HOME SCREEN PNG ICON & SERVICE WORKER
@@ -1393,7 +1115,7 @@
   }
 
   /* =========================================================
-     2. STORAGE (localStorage + Multi-Photo IndexedDB)
+     2. STORAGE (localStorage + IndexedDB + Order Sites)
      ========================================================= */
   const ORDERS_KEY = "orderTracker_orders_v1";
   const SITES_KEY = "orderTracker_sites_v1";
@@ -1401,43 +1123,33 @@
   const DB_NAME = "OrderTrackerMediaDB";
   const DB_VERSION = 1;
   const MEDIA_STORE = "media";
-
-  const MEDIA_SLOTS = ["orderScreenshot", "deliveryScreenshot", "reviewScreenshot", "extraPhotos", "reviewVideo"];
+  const MEDIA_SLOTS = ["orderScreenshot", "deliveryScreenshot", "reviewScreenshot", "reviewVideo"];
   const MEDIA_LABELS = {
-    orderScreenshot: "Order Photos",
-    deliveryScreenshot: "Delivery Photos",
-    reviewScreenshot: "Review Photos",
-    extraPhotos: "Extra Photos",
+    orderScreenshot: "Order Screenshot",
+    deliveryScreenshot: "Delivery Screenshot",
+    reviewScreenshot: "Review Screenshot",
     reviewVideo: "Review Video"
   };
-
   const DEFAULT_SITES = [
     { name: "Collabwishform", url: "" },
     { name: "Aspireblue", url: "" },
     { name: "Ignitedigitalmedia", url: "" }
   ];
-
   let dbInstance = null;
   let dbUnavailable = false;
   let orders = [];
   let orderSites = [];
-  // mediaIndexMap[orderId][slot] = [{ id, name, type, size }, ...]
   let mediaIndexMap = {};
   let activeFilter = "all";
-  // pendingFormMedia[slot] = [{ existingId?, blob, name, type }]
   let pendingFormMedia = {};
-  let deletedMediaRecordIds = new Set();
   let pendingImportPayload = null;
   let activeObjectUrls = [];
-  let lightboxState = { items: [], index: 0, label: "" };
-
   function safeGetLS(key) {
     try { return localStorage.getItem(key); } catch (_) { return null; }
   }
   function safeSetLS(key, val) {
     try { localStorage.setItem(key, val); } catch (_) {}
   }
-
   function loadSitesFromStorage() {
     try {
       const raw = safeGetLS(SITES_KEY);
@@ -1483,7 +1195,6 @@
     const s = findSiteObj(order.orderSite);
     return s && s.url ? s.url.trim() : "";
   }
-
   function openMediaDB() {
     return new Promise((resolve) => {
       if (dbInstance) return resolve(dbInstance);
@@ -1507,15 +1218,13 @@
       }
     });
   }
-
-  async function saveMediaRecordById(recordId, orderId, slot, blob, fileName, mimeType) {
+  async function saveMediaRecord(orderId, slot, blob, fileName, mimeType) {
     const db = await openMediaDB();
     if (!db) return;
-    const id = recordId || `${orderId}_${slot}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     return new Promise((resolve, reject) => {
       const tx = db.transaction(MEDIA_STORE, "readwrite");
       tx.objectStore(MEDIA_STORE).put({
-        id,
+        id: `${orderId}_${slot}`,
         orderId,
         slot,
         blob,
@@ -1523,22 +1232,33 @@
         type: mimeType || blob.type || (slot === "reviewVideo" ? "video/mp4" : "image/jpeg"),
         updatedAt: Date.now()
       });
-      tx.oncomplete = () => resolve(id);
-      tx.onerror = (e) => reject(e.target.error);
-    });
-  }
-
-  async function deleteMediaById(recordId) {
-    const db = await openMediaDB();
-    if (!db || !recordId) return;
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(MEDIA_STORE, "readwrite");
-      tx.objectStore(MEDIA_STORE).delete(recordId);
       tx.oncomplete = () => resolve();
       tx.onerror = (e) => reject(e.target.error);
     });
   }
-
+  async function getMediaRecord(orderId, slot) {
+    const db = await openMediaDB();
+    if (!db) return null;
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(MEDIA_STORE, "readonly");
+      const req = tx.objectStore(MEDIA_STORE).get(`${orderId}_${slot}`);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = (e) => reject(e.target.error);
+    });
+  }
+  async function deleteMediaRecord(orderId, slot) {
+    const db = await openMediaDB();
+    if (!db) return;
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(MEDIA_STORE, "readwrite");
+      tx.objectStore(MEDIA_STORE).delete(`${orderId}_${slot}`);
+      tx.oncomplete = () => resolve();
+      tx.onerror = (e) => reject(e.target.error);
+    });
+  }
+  async function deleteAllMediaForOrder(orderId) {
+    for (const slot of MEDIA_SLOTS) await deleteMediaRecord(orderId, slot);
+  }
   async function getAllMediaRecords() {
     const db = await openMediaDB();
     if (!db) return [];
@@ -1549,21 +1269,6 @@
       req.onerror = (e) => reject(e.target.error);
     });
   }
-
-  async function getMediaRecordsForOrderSlot(orderId, slot) {
-    const all = await getAllMediaRecords();
-    return all
-      .filter(r => r.orderId === orderId && r.slot === slot && r.blob)
-      .sort((a, b) => (a.updatedAt || 0) - (b.updatedAt || 0));
-  }
-
-  async function deleteAllMediaForOrder(orderId) {
-    const all = await getAllMediaRecords();
-    for (const rec of all) {
-      if (rec.orderId === orderId) await deleteMediaById(rec.id);
-    }
-  }
-
   async function clearAllMediaDB() {
     const db = await openMediaDB();
     if (!db) return;
@@ -1574,26 +1279,17 @@
       tx.onerror = (e) => reject(e.target.error);
     });
   }
-
   async function refreshMediaIndex() {
     try {
       const all = await getAllMediaRecords();
       const map = {};
       for (const rec of all) {
-        if (!rec.orderId || !rec.slot || !rec.blob) continue;
         if (!map[rec.orderId]) map[rec.orderId] = {};
-        if (!map[rec.orderId][rec.slot]) map[rec.orderId][rec.slot] = [];
-        map[rec.orderId][rec.slot].push({
-          id: rec.id,
-          name: rec.name,
-          type: rec.type,
-          size: rec.blob ? rec.blob.size : 0
-        });
+        map[rec.orderId][rec.slot] = { name: rec.name, type: rec.type, size: rec.blob ? rec.blob.size : 0 };
       }
       mediaIndexMap = map;
     } catch (e) { console.error(e); }
   }
-
   function loadOrdersFromStorage() {
     try {
       const raw = safeGetLS(ORDERS_KEY);
@@ -1609,7 +1305,7 @@
   }
 
   /* =========================================================
-     3. CALCULATORS (Refund, Delivery, Review +2d, Return Window, Video)
+     3. CALCULATORS (Working-Day Refund + 6-Day Collabwishform)
      ========================================================= */
   function parseLocalDate(dateStr) {
     if (!dateStr || typeof dateStr !== "string") return null;
@@ -1633,10 +1329,9 @@
   }
   function addCalendarDays(dateStr, days) {
     const start = parseLocalDate(dateStr);
-    const num = parseInt(days, 10);
-    if (!start || isNaN(num)) return "";
+    if (!start) return "";
     const d = new Date(start.getTime());
-    d.setDate(d.getDate() + num);
+    d.setDate(d.getDate() + days);
     return toISODate(d);
   }
   function calculateWorkingEndDate(startDateStr, workingDays) {
@@ -1652,50 +1347,21 @@
     }
     return toISODate(current);
   }
-  function calculateRefundEndDate(startDateStr, periodDays, dayType = "working") {
-    if (!startDateStr || periodDays === "" || periodDays === null || periodDays === undefined) return "";
-    const days = parseInt(periodDays, 10);
-    if (isNaN(days) || days < 0) return "";
-    if (dayType === "calendar") return addCalendarDays(startDateStr, days);
-    return calculateWorkingEndDate(startDateStr, days);
-  }
   function getTodayLocal() {
     const now = new Date();
     now.setHours(0, 0, 0, 0);
     return now;
   }
-  function diffDaysFromToday(dateStr) {
-    const d = parseLocalDate(dateStr);
-    if (!d) return null;
-    const today = getTodayLocal();
-    return Math.round((d.getTime() - today.getTime()) / 86400000);
-  }
   function isCollabwishformSite(siteName) {
     return String(siteName || "").trim().toLowerCase().replace(/\s+/g, "") === "collabwishform";
   }
-
-  function isOrderReviewSubmitted(order) {
-    if (order.reviewSubmitted === true || order.reviewSubmitted === "Yes") return true;
-    const rs = String(order.reviewStatus || "").toLowerCase();
-    if (rs.includes("live") || rs.includes("submitted") || rs.includes("done")) return true;
-    return false;
-  }
-
-  function isOrderWithVideo(order) {
-    if (order.reviewVideoMode === "with_video") return true;
-    if (order.reviewVideoMode === "without_video") return false;
-    return /video/i.test(String(order.reviewStatus || ""));
-  }
-
   function getOrderRefundInfo(order) {
     const total = parseFloat(order.totalPrice) || 0;
     const less = parseFloat(order.lessPrice) || 0;
     const refundAmount = Math.max(0, total - less);
     const isCredited = String(order.refundCredited).toLowerCase() === "yes" || order.refundCredited === true;
-    const dayType = order.refundDayType === "calendar" ? "calendar" : "working";
-    const dueDateStr = calculateRefundEndDate(order.refundFormDate, order.refundPeriod, dayType);
+    const dueDateStr = calculateWorkingEndDate(order.refundFormDate, order.refundPeriod);
     const dueDate = parseLocalDate(dueDateStr);
-
     let statusKey = "pending";
     let statusLabel = "Refund pending";
     let daysDiff = null;
@@ -1703,147 +1369,56 @@
       statusKey = "credited";
       statusLabel = "Refund credited ✓";
     } else if (dueDate) {
-      daysDiff = diffDaysFromToday(dueDateStr);
+      const today = getTodayLocal();
+      daysDiff = Math.round((dueDate.getTime() - today.getTime()) / 86400000);
       if (daysDiff > 0) {
         statusKey = "pending";
-        statusLabel = `Refund timeline: ${daysDiff} ${daysDiff === 1 ? "day" : "days"} left`;
+        statusLabel = `Refund pending (${daysDiff} ${daysDiff === 1 ? "day" : "days"} left)`;
       } else if (daysDiff === 0) {
         statusKey = "today";
-        statusLabel = "Refund timeline ends today!";
+        statusLabel = "Refund due today";
       } else {
         statusKey = "overdue";
         const lateDays = Math.abs(daysDiff);
-        statusLabel = `Refund timeline ended (${lateDays}d ago)`;
+        statusLabel = `Overdue (${lateDays} ${lateDays === 1 ? "day" : "days"})`;
       }
     }
-
-    // 1. No Order Form Required
-    const noOrderFormRequired = Boolean(order.noOrderFormRequired);
-
-    // 2. Delivery Form Required + Notification Date (or Collabwishform 6-day fallback)
-    const deliveryFormRequired = order.deliveryFormRequired !== undefined
-      ? Boolean(order.deliveryFormRequired)
-      : isCollabwishformSite(order.orderSite);
-
     let deliveryFormDueDateStr = "";
     let deliveryFormDaysDiff = null;
     let deliveryFormNeedsAction = false;
     let deliveryFormStatusLabel = "";
-
-    if (!isCredited && deliveryFormRequired && !(order.deliveryFormDate || "").trim()) {
-      if ((order.deliveryNotifDate || "").trim()) {
-        deliveryFormDueDateStr = order.deliveryNotifDate.trim();
-      } else if (isCollabwishformSite(order.orderSite) && order.orderDate) {
-        deliveryFormDueDateStr = addCalendarDays(order.orderDate, 6);
-      }
-      if (deliveryFormDueDateStr) {
-        deliveryFormDaysDiff = diffDaysFromToday(deliveryFormDueDateStr);
-        if (deliveryFormDaysDiff !== null) {
-          deliveryFormNeedsAction = true;
-          if (deliveryFormDaysDiff > 0) {
-            deliveryFormStatusLabel = `Delivery form in ${deliveryFormDaysDiff}d`;
-          } else if (deliveryFormDaysDiff === 0) {
-            deliveryFormStatusLabel = "Delivery form due today!";
-          } else {
-            deliveryFormStatusLabel = `Delivery form overdue (${Math.abs(deliveryFormDaysDiff)}d)`;
-          }
-        }
-      } else {
+    if (!isCredited && isCollabwishformSite(order.orderSite) && !(order.deliveryFormDate || "").trim() && order.orderDate) {
+      deliveryFormDueDateStr = addCalendarDays(order.orderDate, 6);
+      const dfDate = parseLocalDate(deliveryFormDueDateStr);
+      if (dfDate) {
+        const today = getTodayLocal();
+        deliveryFormDaysDiff = Math.round((dfDate.getTime() - today.getTime()) / 86400000);
         deliveryFormNeedsAction = true;
-        deliveryFormStatusLabel = "Delivery form pending";
-      }
-    }
-
-    // 3. Review status, With/Without Video & Pending Video Creation
-    const reviewSubmitted = isOrderReviewSubmitted(order);
-    const withVideo = isOrderWithVideo(order);
-    const mediaMap = mediaIndexMap[order.id] || {};
-    const hasVideoAttached = Array.isArray(mediaMap.reviewVideo) && mediaMap.reviewVideo.length > 0;
-    const needsVideoCreation = withVideo && !reviewSubmitted && !hasVideoAttached;
-
-    // 4. Order Received + 2 Days Review Alert
-    const orderReceived = Boolean(order.orderReceived);
-    const receivedDateStr = order.orderReceivedDate || "";
-    let reviewDueDateStr = "";
-    let reviewDueDaysDiff = null;
-    let reviewNeedsAction = false;
-    let reviewDueLabel = "";
-
-    if (orderReceived && !reviewSubmitted) {
-      if (receivedDateStr) {
-        reviewDueDateStr = addCalendarDays(receivedDateStr, 2);
-        reviewDueDaysDiff = diffDaysFromToday(reviewDueDateStr);
-        reviewNeedsAction = true;
-        if (reviewDueDaysDiff > 0) {
-          reviewDueLabel = `Review due in ${reviewDueDaysDiff}d`;
-        } else if (reviewDueDaysDiff === 0) {
-          reviewDueLabel = "Review due today (2d completed)!";
+        if (deliveryFormDaysDiff > 0) {
+          deliveryFormStatusLabel = `Delivery form in ${deliveryFormDaysDiff}d`;
+        } else if (deliveryFormDaysDiff === 0) {
+          deliveryFormStatusLabel = "Delivery form due today!";
         } else {
-          reviewDueLabel = `Review overdue (${Math.abs(reviewDueDaysDiff)}d)`;
-        }
-      } else {
-        reviewNeedsAction = true;
-        reviewDueLabel = "Order received • Review pending";
-      }
-    }
-
-    // 5. Return Window Closed Date & Notification
-    const returnWindowDateStr = (order.returnWindowDate || "").trim();
-    let returnWindowDaysDiff = null;
-    let returnWindowNeedsAlert = false;
-    let returnWindowLabel = "";
-    if (!isCredited && returnWindowDateStr) {
-      returnWindowDaysDiff = diffDaysFromToday(returnWindowDateStr);
-      if (returnWindowDaysDiff !== null) {
-        // Alert if refund form isn't filled yet or return window is closing/closed
-        const refundFormMissing = !(order.refundFormDate || "").trim();
-        if (returnWindowDaysDiff > 0) {
-          returnWindowLabel = `Return window closes in ${returnWindowDaysDiff}d`;
-          if (returnWindowDaysDiff <= 2 && refundFormMissing) returnWindowNeedsAlert = true;
-        } else if (returnWindowDaysDiff === 0) {
-          returnWindowLabel = "Return window closes today!";
-          if (refundFormMissing) returnWindowNeedsAlert = true;
-        } else {
-          returnWindowLabel = `Return window closed (${formatDisplayDate(returnWindowDateStr)})`;
-          if (refundFormMissing) returnWindowNeedsAlert = true;
+          deliveryFormStatusLabel = `Delivery form overdue (${Math.abs(deliveryFormDaysDiff)}d)`;
         }
       }
     }
-
     return {
       total,
       less,
       refundAmount,
       isCredited,
-      dayType,
       dueDateStr,
       dueDate,
       daysDiff,
       statusKey,
       statusLabel,
-      noOrderFormRequired,
-      deliveryFormRequired,
       deliveryFormDueDateStr,
       deliveryFormDaysDiff,
       deliveryFormNeedsAction,
-      deliveryFormStatusLabel,
-      reviewSubmitted,
-      withVideo,
-      hasVideoAttached,
-      needsVideoCreation,
-      orderReceived,
-      receivedDateStr,
-      reviewDueDateStr,
-      reviewDueDaysDiff,
-      reviewNeedsAction,
-      reviewDueLabel,
-      returnWindowDateStr,
-      returnWindowDaysDiff,
-      returnWindowNeedsAlert,
-      returnWindowLabel
+      deliveryFormStatusLabel
     };
   }
-
   function formatINR(num) {
     const n = Number(num) || 0;
     return "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
@@ -1967,13 +1542,13 @@
   async function processSmartImageFile(file) {
     const attachChk = document.getElementById("smartAttachScreenshotChk");
     if (attachChk && attachChk.checked) {
-      if (!pendingFormMedia["orderScreenshot"]) pendingFormMedia["orderScreenshot"] = [];
-      pendingFormMedia["orderScreenshot"].push({
+      pendingFormMedia["orderScreenshot"] = {
+        action: "set",
         blob: file,
         name: file.name || "order-screenshot.png",
         type: file.type || "image/png"
-      });
-      renderSlotPreview("orderScreenshot");
+      };
+      renderSlotPreview("orderScreenshot", pendingFormMedia["orderScreenshot"]);
     }
     setSmartStatus("OCR engine load ho raha hai, photo read ki ja rahi hai...");
     try {
@@ -2003,7 +1578,9 @@
     if (!rawStr) return "";
     const s = rawStr.trim().replace(/(\d+)(st|nd|rd|th)\b/gi, "$1");
     const iso = s.match(/\b(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})\b/);
-    if (iso) return `${iso[1]}-${iso[2].padStart(2, "0")}-${iso[3].padStart(2, "0")}`;
+    if (iso) {
+      return `${iso[1]}-${iso[2].padStart(2, "0")}-${iso[3].padStart(2, "0")}`;
+    }
     const dmy = s.match(/\b(\d{1,2})[-\/\.](\d{1,2})[-\/\.](\d{2,4})\b/);
     if (dmy) {
       let yr = dmy[3];
@@ -2049,6 +1626,7 @@
       return true;
     };
 
+    // 1. Order No
     let orderNo = "";
     const amzId = raw.match(/\b\d{3}-\d{7}-\d{7}\b/);
     const fkId = raw.match(/\bOD\d{14,22}\b/i);
@@ -2058,9 +1636,11 @@
     else if (lblOrderNo && !/^(date|name|code|site|platform|form)$/i.test(lblOrderNo[1])) orderNo = lblOrderNo[1].trim();
     setField("f_orderNo", orderNo);
 
+    // 2. Order Code
     const codeMatch = raw.match(/(?:order\s*code|deal\s*code|code)\s*[:\-]\s*([A-Z0-9\-_\/]{2,28})/i);
     if (codeMatch) setField("f_orderCode", codeMatch[1].trim());
 
+    // 3. Platform
     const knownPlatforms = ["Amazon", "Flipkart", "Meesho", "Myntra", "Ajio", "Nykaa", "Zepto", "JioMart", "Snapdeal"];
     let platform = "";
     const platLbl = raw.match(/(?:order\s*platform|platform|app)\s*[:\-]\s*([A-Za-z0-9\s]{2,25})/i);
@@ -2074,6 +1654,7 @@
     }
     setField("f_orderPlatform", platform);
 
+    // 4. Order Site
     let matchedSite = "";
     const siteLbl = raw.match(/(?:order\s*site|site|portal|form\s*site)\s*[:\-]\s*([^\n,;]{2,40})/i);
     if (siteLbl) {
@@ -2094,10 +1675,10 @@
       populateOrderSiteDropdown(matchedSite);
       const siteObj = findSiteObj(matchedSite);
       document.getElementById("f_orderSiteLink").value = (siteObj && siteObj.url) ? siteObj.url : "";
-      onOrderSiteChanged();
       filledCount++;
     }
 
+    // 5. Prices
     let totalPrice = null, lessPrice = null, refundAmt = null;
     const totalLbl = raw.match(/(?:total\s*price|order\s*total|grand\s*total|paid\s*amount|total\s*amount|mrp|price|paid)\s*[:\-]?\s*(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d{1,2})?)/i);
     if (totalLbl) totalPrice = parseFloat(totalLbl[1].replace(/,/g, ""));
@@ -2124,11 +1705,11 @@
       setField("f_lessPrice", Number((totalPrice - refundAmt).toFixed(2)));
     }
 
+    // 6. Dates
     const orderDateLbl = raw.match(/(?:order\s*date|ordered\s*on|order\s*placed(?:\s*on)?)\s*[:\-]?\s*([^\n]+)/i);
     const orderFormLbl = raw.match(/(?:order\s*form(?:\s*fill)?(?:\s*date)?)\s*[:\-]?\s*([^\n]+)/i);
     const delFormLbl = raw.match(/(?:delivery\s*form(?:\s*fill)?(?:\s*date)?)\s*[:\-]?\s*([^\n]+)/i);
     const refFormLbl = raw.match(/(?:refund\s*form(?:\s*fill)?(?:\s*date)?)\s*[:\-]?\s*([^\n]+)/i);
-    const retWinLbl = raw.match(/(?:return\s*window(?:\s*closed?)?(?:\s*date)?|return\s*till|return\s*by)\s*[:\-]?\s*([^\n]+)/i);
 
     let oDate = orderDateLbl ? parseNaturalDate(orderDateLbl[1]) : "";
     if (!oDate) {
@@ -2141,19 +1722,8 @@
     if (orderFormLbl) { const d = parseNaturalDate(orderFormLbl[1]); if (d) setField("f_orderFormDate", d); }
     if (delFormLbl) { const d = parseNaturalDate(delFormLbl[1]); if (d) setField("f_deliveryFormDate", d); }
     if (refFormLbl) { const d = parseNaturalDate(refFormLbl[1]); if (d) setField("f_refundFormDate", d); }
-    if (retWinLbl) { const d = parseNaturalDate(retWinLbl[1]); if (d) setField("f_returnWindowDate", d); }
 
-    if (/no\s*order\s*form/i.test(raw)) {
-      document.getElementById("f_noOrderFormRequired").checked = true;
-      toggleFormRequirementUI();
-      filledCount++;
-    }
-    if (/delivery\s*form\s*required/i.test(raw)) {
-      document.getElementById("f_deliveryFormRequired").checked = true;
-      onDeliveryFormReqToggled();
-      filledCount++;
-    }
-
+    // 7. Reviewer Name
     const revMatch = raw.match(/(?:reviewer\s*name|reviewer|customer\s*name|buyer\s*name|deliver\s*to|shipping\s*to|name)\s*[:\-]?\s*\n?\s*([A-Za-z][A-Za-z\s\.]{1,38})/i);
     if (revMatch) {
       const candidate = revMatch[1].split(/[\n,;]/)[0].trim();
@@ -2162,23 +1732,1085 @@
       }
     }
 
+    // 8. Mediator
     const medMatch = raw.match(/(?:mediator|med\s*name|mediator\s*name|agent|via)\s*[:\-]\s*([^\n,;]{2,40})/i);
     if (medMatch) setField("f_mediator", medMatch[1].trim());
 
+    // 9. Refund Period
     const daysMatch = raw.match(/(?:refund\s*period|refund\s*days|working\s*days|period)\s*[:\-]?\s*(\d{1,3})/i)
       || raw.match(/\b(\d{1,3})\s*(?:working\s*)?days\b/i);
     if (daysMatch) setField("f_refundPeriod", parseInt(daysMatch[1], 10));
 
+    // 10. Review Link
     const linkLbl = raw.match(/(?:review\s*link|link)\s*[:\-]?\s*(https?:\/\/[^\s]+)/i) || raw.match(/(https?:\/\/[^\s]+)/i);
     if (linkLbl) setField("f_reviewLink", linkLbl[1].trim());
 
-    if (/without\s*video/i.test(raw)) {
-      document.getElementById("f_revWithoutVideo").checked = true;
-      syncVideoModePills();
-    } else if (/video\s*review|with\s*video/i.test(raw)) {
-      document.getElementById("f_revWithVideo").checked = true;
-      syncVideoModePills();
-      filledCount++;
+    // 11. Review Status
+    const revTypeLbl = raw.match(/(?:review\s*type|review\s*status|review)\s*[:\-]\s*([^\n,;]{3,40})/i);
+    if (revTypeLbl) setField("f_reviewStatus", revTypeLbl[1].trim());
+    else if (/video\s*review/i.test(raw)) setField("f_reviewStatus", "Text + Video Review");
+    else if (/photo\s*review|image\s*review/i.test(raw)) setField("f_reviewStatus", "Text + Photo Review");
+    else if (/live\s*review/i.test(raw)) setField("f_reviewStatus", "Live Review");
+    else if (/rating\s*only/i.test(raw)) setField("f_reviewStatus", "Rating Only");
+    else if (/text\s*review/i.test(raw)) setField("f_reviewStatus", "Text Review");
+
+    // 12. Order Name
+    const prodLbl = raw.match(/(?:order\s*name|product\s*name|product|item\s*name|item)\s*[:\-]\s*([^\n]{3,120})/i);
+    if (prodLbl) {
+      setField("f_orderName", prodLbl[1].trim());
+    } else {
+      const ignoreRe = /^(order|amazon|flipkart|meesho|myntra|ajio|ship|deliver|arriving|total|subtotal|payment|invoice|view|track|buy|sold|return|qty|quantity|rs\.?|inr|₹|\d{1,2}\s+[a-z]{3})/i;
+      const candLine = lines.find(l =>
+        l.length >= 8 && l.length <= 110 &&
+        !ignoreRe.test(l) &&
+        !/\b\d{3}-\d{7}-\d{7}\b/.test(l) &&
+        !/^https?:\/\//i.test(l) &&
+        /[a-zA-Z]{3,}/.test(l)
+      );
+      if (candLine) setField("f_orderName", candLine);
     }
 
-    const revTypeLbl = raw.match(/(?:review\s*type|review
+    updateFormSiteInfo();
+    updateFormLiveCalc();
+
+    if (filledCount > 0) {
+      setSmartStatus(`✓ ${filledCount} entries auto-fill ho gayi hain! Neeche details verify kar lein.`, "success");
+      showToast(`Auto-filled ${filledCount} fields!`);
+    } else {
+      setSmartStatus("Koi clear order field detect nahi hui. Labels ke saath text paste karein (e.g. Order Name:, Price:, Order No:).", "warn");
+    }
+  }
+
+  /* =========================================================
+     4. ORDER SITE DROPDOWN & SITE MANAGER
+     ========================================================= */
+  function populateOrderSiteDropdown(selectedValue = "") {
+    const select = document.getElementById("f_orderSite");
+    if (!select) return;
+    if (selectedValue) ensureSiteExists(selectedValue);
+    let html = `<option value="">-- Select Order Site --</option>`;
+    for (const s of orderSites) {
+      html += `<option value="${escapeHTML(s.name)}">${escapeHTML(s.name)}</option>`;
+    }
+    html += `<option value="__ADD_NEW__">+ Add New Order Site...</option>`;
+    select.innerHTML = html;
+    if (selectedValue) {
+      const match = findSiteObj(selectedValue);
+      select.value = match ? match.name : selectedValue;
+    } else {
+      select.value = "";
+    }
+    updateFormSiteInfo();
+  }
+  function onOrderSiteChanged() {
+    const select = document.getElementById("f_orderSite");
+    if (select.value === "__ADD_NEW__") {
+      select.value = "";
+      updateFormSiteInfo();
+      openSiteManagerModal();
+      return;
+    }
+    const siteObj = findSiteObj(select.value);
+    document.getElementById("f_orderSiteLink").value = siteObj && siteObj.url ? siteObj.url : "";
+    updateFormSiteInfo();
+  }
+  function onOrderSiteLinkEdited() {
+    const siteName = document.getElementById("f_orderSite").value;
+    const urlVal = document.getElementById("f_orderSiteLink").value.trim();
+    const siteObj = findSiteObj(siteName);
+    if (siteObj) {
+      siteObj.url = urlVal;
+      saveSitesToStorage();
+    }
+    updateSiteOpenButton(urlVal);
+  }
+  function updateSiteOpenButton(urlVal) {
+    const btn = document.getElementById("siteLinkOpenBtn");
+    if (urlVal && (urlVal.startsWith("http://") || urlVal.startsWith("https://"))) {
+      btn.href = urlVal;
+      btn.style.display = "inline-flex";
+    } else if (urlVal) {
+      btn.href = "https://" + urlVal;
+      btn.style.display = "inline-flex";
+    } else {
+      btn.style.display = "none";
+    }
+  }
+  function updateFormSiteInfo() {
+    const siteName = document.getElementById("f_orderSite").value;
+    const linkCard = document.getElementById("siteLinkCard");
+    const hintBox = document.getElementById("collabHintBox");
+    if (siteName && siteName !== "__ADD_NEW__") {
+      linkCard.style.display = "block";
+      document.getElementById("siteLinkLabelName").textContent = siteName;
+      const urlVal = document.getElementById("f_orderSiteLink").value.trim();
+      updateSiteOpenButton(urlVal);
+    } else {
+      linkCard.style.display = "none";
+    }
+    const orderDate = document.getElementById("f_orderDate").value;
+    const deliveryDate = document.getElementById("f_deliveryFormDate").value;
+    if (isCollabwishformSite(siteName)) {
+      hintBox.style.display = "block";
+      if (deliveryDate) {
+        hintBox.textContent = "✓ Delivery Confirmation Form filled on " + formatDisplayDate(deliveryDate) + ".";
+      } else if (orderDate) {
+        const remDate = addCalendarDays(orderDate, 6);
+        hintBox.textContent = `🔔 Collabwishform Reminder: Delivery Confirmation Form reminder scheduled for ${formatDisplayDate(remDate)} (6 days after Order Date).`;
+      } else {
+        hintBox.textContent = "🔔 Collabwishform selected: A Delivery Confirmation Form reminder will be set 6 days after Order Date.";
+      }
+    } else {
+      hintBox.style.display = "none";
+    }
+  }
+  function openSiteManagerModal() {
+    document.getElementById("newSiteName").value = "";
+    document.getElementById("newSiteUrl").value = "";
+    renderSiteManagerList();
+    document.getElementById("siteManagerModal").classList.add("open");
+  }
+  function closeSiteManagerModal() {
+    document.getElementById("siteManagerModal").classList.remove("open");
+  }
+  function renderSiteManagerList() {
+    const container = document.getElementById("siteManagerList");
+    container.innerHTML = orderSites.map((s, idx) => `
+      <div class="site-manage-item">
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:14px; font-weight:700;">${escapeHTML(s.name)}</div>
+          <input type="url" class="form-control" style="margin-top:6px; padding:8px 10px; font-size:12px;"
+            value="${escapeHTML(s.url || "")}" placeholder="Paste site link (https://...)"
+            onchange="updateSavedSiteUrl(${idx}, this.value)" />
+        </div>
+        ${!DEFAULT_SITES.some(d => d.name.toLowerCase() === s.name.toLowerCase())
+          ? `<button type="button" class="btn btn-sm btn-soft-red" onclick="deleteSavedSite(${idx})">Delete</button>`
+          : `<span style="font-size:11px; color:var(--text-muted); font-weight:600;">Default</span>`}
+      </div>
+    `).join("");
+  }
+  function updateSavedSiteUrl(index, url) {
+    if (!orderSites[index]) return;
+    orderSites[index].url = url.trim();
+    saveSitesToStorage();
+    const curSelected = document.getElementById("f_orderSite").value;
+    if (curSelected.toLowerCase() === orderSites[index].name.toLowerCase()) {
+      document.getElementById("f_orderSiteLink").value = orderSites[index].url;
+      updateFormSiteInfo();
+    }
+    renderOrders();
+    showToast("Site link saved");
+  }
+  function deleteSavedSite(index) {
+    const removed = orderSites.splice(index, 1)[0];
+    saveSitesToStorage();
+    populateOrderSiteDropdown("");
+    renderSiteManagerList();
+    showToast(`Removed ${removed.name}`);
+  }
+  function addNewOrderSite() {
+    const name = document.getElementById("newSiteName").value.trim();
+    const url = document.getElementById("newSiteUrl").value.trim();
+    if (!name) { showToast("Please enter a site name"); return; }
+    const existing = findSiteObj(name);
+    if (existing) {
+      if (url) existing.url = url;
+    } else {
+      orderSites.push({ name, url });
+    }
+    saveSitesToStorage();
+    populateOrderSiteDropdown(name);
+    document.getElementById("f_orderSiteLink").value = (findSiteObj(name)?.url) || "";
+    updateFormSiteInfo();
+    closeSiteManagerModal();
+    showToast(`Site "${name}" added!`);
+  }
+
+  /* =========================================================
+     5. NAVIGATION & RENDERING
+     ========================================================= */
+  function switchTab(tabName) {
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+    const targetView = document.getElementById(`view-${tabName}`);
+    if (targetView) targetView.classList.add("active");
+    const targetNav = document.querySelector(`.nav-item[data-tab="${tabName}"]`);
+    if (targetNav) targetNav.classList.add("active");
+    const titles = {
+      dashboard: "Dashboard",
+      orders: "Orders",
+      reminders: "Reminders",
+      add: document.getElementById("editOrderId").value ? "Edit Order" : "Add Order"
+    };
+    document.getElementById("headerTitle").textContent = titles[tabName] || "Order Tracker";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (tabName === "dashboard") renderDashboard();
+    if (tabName === "orders") renderOrders();
+    if (tabName === "reminders") renderReminders();
+  }
+  function jumpToFilter(filterKey) {
+    activeFilter = filterKey;
+    document.querySelectorAll("#filterPills .pill").forEach(p => p.classList.toggle("active", p.dataset.filter === filterKey));
+    switchTab("orders");
+  }
+  function setFilter(filterKey) {
+    activeFilter = filterKey;
+    document.querySelectorAll("#filterPills .pill").forEach(p => p.classList.toggle("active", p.dataset.filter === filterKey));
+    renderOrders();
+  }
+  async function renderAll() {
+    await refreshMediaIndex();
+    renderDashboard();
+    renderOrders();
+    renderReminders();
+    renderReminderBanner();
+    updateNotificationUI();
+  }
+
+  /* =========================================================
+     6. DASHBOARD RENDERING
+     ========================================================= */
+  function renderDashboard() {
+    let pendingAmount = 0, creditedAmount = 0, totalPaid = 0, totalLess = 0;
+    let liveReviews = 0, pendingRefunds = 0, creditedCount = 0, lateCount = 0;
+    const upcomingItems = [], mediatorPendingMap = {};
+    for (const o of orders) {
+      const info = getOrderRefundInfo(o);
+      totalPaid += info.total;
+      totalLess += info.less;
+      if ((o.reviewStatus || "").toLowerCase().includes("live")) liveReviews++;
+      if (info.isCredited) {
+        creditedAmount += info.refundAmount;
+        creditedCount++;
+      } else {
+        pendingAmount += info.refundAmount;
+        pendingRefunds++;
+        if (info.statusKey === "overdue") lateCount++;
+        const medName = (o.mediator || "").trim() || "No Mediator";
+        mediatorPendingMap[medName] = (mediatorPendingMap[medName] || 0) + info.refundAmount;
+        if (info.dueDateStr) upcomingItems.push({ order: o, info });
+      }
+    }
+    document.getElementById("dashPendingAmount").textContent = formatINR(pendingAmount);
+    document.getElementById("dashCreditedAmount").textContent = formatINR(creditedAmount);
+    document.getElementById("dashNetDueAmount").textContent = formatINR(pendingAmount);
+    document.getElementById("dashTotalOrders").textContent = orders.length;
+    document.getElementById("dashTotalPaid").textContent = formatINR(totalPaid);
+    document.getElementById("dashTotalLess").textContent = formatINR(totalLess);
+    document.getElementById("dashLiveReviews").textContent = liveReviews;
+    document.getElementById("dashPendingReview").textContent = pendingRefunds;
+    document.getElementById("dashCreditedCount").textContent = creditedCount;
+    document.getElementById("dashLateCount").textContent = lateCount;
+    upcomingItems.sort((a, b) => a.info.dueDate.getTime() - b.info.dueDate.getTime());
+    const upEl = document.getElementById("dashUpcomingList");
+    upEl.innerHTML = upcomingItems.length === 0
+      ? `<div style="font-size:13px; color:var(--text-secondary);">No upcoming calculated refund dates yet.</div>`
+      : upcomingItems.slice(0, 6).map(({ order, info }) => {
+          const dueCls = info.statusKey === "overdue" || info.statusKey === "today" ? "due-urgent" : "due-soon";
+          return `
+            <div class="dash-list-item" onclick="openDetailModal('${order.id}')">
+              <div style="min-width:0;">
+                <div class="dash-item-title">${escapeHTML(order.orderName)} • ${escapeHTML(order.orderPlatform || "Order")}</div>
+                <div class="dash-item-sub ${dueCls}">${escapeHTML(order.orderNo)} • Due: ${formatDisplayDate(info.dueDateStr)} (${escapeHTML(info.statusLabel)})</div>
+              </div>
+              <div class="dash-item-amount">${formatINR(info.refundAmount)}</div>
+            </div>`;
+        }).join("");
+    const medEntries = Object.entries(mediatorPendingMap).sort((a, b) => b[1] - a[1]);
+    const medEl = document.getElementById("dashMediatorList");
+    medEl.innerHTML = medEntries.length === 0
+      ? `<div style="font-size:13px; color:var(--text-secondary);">No pending mediator amounts.</div>`
+      : medEntries.map(([name, amt]) => `
+          <div class="mediator-row">
+            <span style="font-weight:600;">${escapeHTML(name)}</span>
+            <span style="font-weight:800;">${formatINR(amt)}</span>
+          </div>`).join("");
+  }
+
+  /* =========================================================
+     7. ORDERS LIST RENDERING
+     ========================================================= */
+  function renderOrders() {
+    const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+    const sortBy = document.getElementById("sortSelect").value;
+    let list = orders.map(o => ({ order: o, info: getOrderRefundInfo(o) }));
+    list = list.filter(({ order, info }) => {
+      if (activeFilter === "pending" && info.isCredited) return false;
+      if (activeFilter === "deliveryDue" && !info.deliveryFormNeedsAction) return false;
+      if (activeFilter === "today" && info.statusKey !== "today") return false;
+      if (activeFilter === "late" && info.statusKey !== "overdue") return false;
+      if (activeFilter === "credited" && !info.isCredited) return false;
+      if (query) {
+        const hay = [order.orderName, order.orderCode, order.orderNo, order.reviewerName, order.mediator, order.orderPlatform, order.orderSite].join(" ").toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    });
+    list.sort((a, b) => {
+      if (sortBy === "orderDateDesc") return (b.order.orderDate || "").localeCompare(a.order.orderDate || "") || (b.order.createdAt || 0) - (a.order.createdAt || 0);
+      if (sortBy === "orderDateAsc") return (a.order.orderDate || "").localeCompare(b.order.orderDate || "");
+      if (sortBy === "dueDateAsc") {
+        if (!a.info.dueDateStr && !b.info.dueDateStr) return 0;
+        if (!a.info.dueDateStr) return 1;
+        if (!b.info.dueDateStr) return -1;
+        return a.info.dueDateStr.localeCompare(b.info.dueDateStr);
+      }
+      if (sortBy === "amountDesc") return b.info.refundAmount - a.info.refundAmount;
+      return 0;
+    });
+    document.getElementById("ordersCountLabel").textContent = `${list.length} ${list.length === 1 ? "order" : "orders"}`;
+    const container = document.getElementById("ordersListContainer");
+    if (list.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">📦</div>
+          <div style="font-weight:700; font-size:16px; color:var(--text);">No matching orders</div>
+          <div style="font-size:13px; margin-top:4px;">Tap "+ Add Order" to create a new entry or restore a JSON backup.</div>
+        </div>`;
+      return;
+    }
+    container.innerHTML = list.map(({ order, info }) => {
+      const badgeClass = info.statusKey === "credited" ? "badge-credited" : info.statusKey === "today" ? "badge-today" : info.statusKey === "overdue" ? "badge-overdue" : "badge-pending";
+      const dueClass = info.statusKey === "overdue" ? "overdue" : info.statusKey === "today" ? "today" : "";
+      const mediaMap = mediaIndexMap[order.id] || {};
+      const siteLink = getEffectiveSiteLink(order);
+      const safeSiteHref = siteLink ? (siteLink.startsWith("http") ? siteLink : "https://" + siteLink) : "";
+      const mediaButtons = MEDIA_SLOTS.filter(s => mediaMap[s]).map(slot => `
+        <button class="btn btn-sm btn-soft-purple" onclick="event.stopPropagation(); viewMedia('${order.id}', '${slot}')">
+          ${slot === "reviewVideo" ? "▶" : "🖼️"} ${MEDIA_LABELS[slot]}
+        </button>
+      `).join("");
+      return `
+        <article class="order-card" onclick="openDetailModal('${order.id}')">
+          <div class="order-card-top">
+            <div class="order-top-left">
+              <span class="platform-badge">${escapeHTML(order.orderPlatform || "Platform")}</span>
+              <span class="order-no-text">${escapeHTML(order.orderNo)}${order.orderCode ? " • " + escapeHTML(order.orderCode) : ""}</span>
+            </div>
+            <div class="order-refund-price">${formatINR(info.refundAmount)}</div>
+          </div>
+          <div class="order-title">${escapeHTML(order.orderName)}</div>
+          <div class="order-reviewer">${escapeHTML(order.reviewerName)}</div>
+          <div class="status-row">
+            <div class="status-badges-left">
+              <span class="status-badge ${badgeClass}">${escapeHTML(info.statusLabel)}</span>
+              ${order.reviewStatus ? `<span class="status-badge badge-review">${escapeHTML(order.reviewStatus)}</span>` : ""}
+              ${info.deliveryFormNeedsAction ? `<span class="status-badge ${info.deliveryFormDaysDiff <= 0 ? 'badge-overdue' : 'badge-delivery'}">🔔 ${escapeHTML(info.deliveryFormStatusLabel)}</span>` : ""}
+            </div>
+            <span class="due-text ${dueClass}">Due ${info.dueDateStr ? formatDisplayDate(info.dueDateStr) : "—"}</span>
+          </div>
+          <div class="order-meta-grid">
+            <div><div class="meta-item-label">Order Date</div><div class="meta-item-val">${formatDisplayDate(order.orderDate)}</div></div>
+            <div><div class="meta-item-label">Price / Less</div><div class="meta-item-val">${formatINR(info.total)} / ${formatINR(info.less)}</div></div>
+            <div>
+              <div class="meta-item-label">Order Site</div>
+              <div class="meta-item-val">${escapeHTML(order.orderSite || "—")}</div>
+              ${safeSiteHref ? `<a class="site-inline-link" href="${escapeHTML(safeSiteHref)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">🔗 ${escapeHTML(siteLink)} ↗</a>` : ""}
+            </div>
+            <div><div class="meta-item-label">Mediator</div><div class="meta-item-val">${escapeHTML(order.mediator || "—")}</div></div>
+            <div><div class="meta-item-label">Order Form</div><div class="meta-item-val">${formatDisplayDate(order.orderFormDate)}</div></div>
+            <div>
+              <div class="meta-item-label">Delivery Form</div>
+              <div class="meta-item-val">${order.deliveryFormDate ? formatDisplayDate(order.deliveryFormDate) : (info.deliveryFormDueDateStr ? `Due ${formatDisplayDate(info.deliveryFormDueDateStr)}` : "—")}</div>
+            </div>
+            <div><div class="meta-item-label">Refund Form</div><div class="meta-item-val">${formatDisplayDate(order.refundFormDate)}</div></div>
+            <div><div class="meta-item-label">Refund Period</div><div class="meta-item-val">${order.refundPeriod ? escapeHTML(order.refundPeriod) + " working days" : "—"}</div></div>
+          </div>
+          <div class="order-actions-row">
+            ${mediaButtons}
+            ${!info.isCredited
+              ? `<button class="btn btn-sm btn-green" onclick="event.stopPropagation(); toggleCredited('${order.id}', 'Yes')">Mark Credited</button>`
+              : `<button class="btn btn-sm btn-soft" onclick="event.stopPropagation(); toggleCredited('${order.id}', 'No')">Undo Credited</button>`}
+            <button class="btn btn-sm btn-soft" onclick="event.stopPropagation(); editOrder('${order.id}')">Edit</button>
+            <button class="btn btn-sm btn-soft-red" onclick="event.stopPropagation(); deleteOrder('${order.id}')">Delete</button>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  /* =========================================================
+     8. REMINDERS & WEB NOTIFICATION API
+     ========================================================= */
+  function renderReminders() {
+    const deliveryDue = [], overdue = [], upcoming = [], missingForm = [];
+    for (const o of orders) {
+      const info = getOrderRefundInfo(o);
+      if (info.isCredited) continue;
+      if (info.deliveryFormNeedsAction) deliveryDue.push({ order: o, info });
+      if (!info.dueDateStr) missingForm.push({ order: o, info });
+      else if (info.daysDiff < 0) overdue.push({ order: o, info });
+      else if (info.daysDiff <= 5) upcoming.push({ order: o, info });
+    }
+    deliveryDue.sort((a, b) => a.info.deliveryFormDaysDiff - b.info.deliveryFormDaysDiff);
+    overdue.sort((a, b) => a.info.daysDiff - b.info.daysDiff);
+    upcoming.sort((a, b) => a.info.daysDiff - b.info.daysDiff);
+    const renderGroup = (arr, emptyMsg) => !arr.length
+      ? `<div style="font-size:13px; color:var(--text-secondary);">${emptyMsg}</div>`
+      : arr.map(({ order, info }) => `
+          <div class="dash-list-item" onclick="openDetailModal('${order.id}')">
+            <div style="min-width:0;">
+              <div class="dash-item-title">${escapeHTML(order.orderName)}</div>
+              <div class="dash-item-sub ${info.statusKey === 'overdue' || info.statusKey === 'today' ? 'due-urgent' : ''}">
+                ${escapeHTML(info.statusLabel)} ${info.dueDateStr ? "• " + formatDisplayDate(info.dueDateStr) : ""}
+              </div>
+            </div>
+            <div class="dash-item-amount">${formatINR(info.refundAmount)}</div>
+          </div>
+        `).join("");
+    const delEl = document.getElementById("remDeliveryFormList");
+    delEl.innerHTML = !deliveryDue.length
+      ? `<div style="font-size:13px; color:var(--text-secondary);">No pending Collabwishform delivery confirmations!</div>`
+      : deliveryDue.map(({ order, info }) => {
+          const siteLink = getEffectiveSiteLink(order);
+          const safeHref = siteLink ? (siteLink.startsWith("http") ? siteLink : "https://" + siteLink) : "";
+          const urgent = info.deliveryFormDaysDiff <= 0;
+          return `
+            <div class="dash-list-item" onclick="openDetailModal('${order.id}')">
+              <div style="min-width:0;">
+                <div class="dash-item-title">${escapeHTML(order.orderName)} • ${escapeHTML(order.orderNo)}</div>
+                <div class="dash-item-sub ${urgent ? 'due-urgent' : 'due-soon'}">
+                  ${escapeHTML(info.deliveryFormStatusLabel)} (Due ${formatDisplayDate(info.deliveryFormDueDateStr)})
+                </div>
+                ${safeHref ? `<a class="site-inline-link" href="${escapeHTML(safeHref)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open Collabwishform Link ↗</a>` : ""}
+              </div>
+              <div class="dash-item-amount">${formatINR(info.refundAmount)}</div>
+            </div>`;
+        }).join("");
+    document.getElementById("remOverdueList").innerHTML = renderGroup(overdue, "No overdue refunds! 🎉");
+    document.getElementById("remUpcomingList").innerHTML = renderGroup(upcoming, "No refunds due today or in the next 5 days.");
+    document.getElementById("remMissingFormList").innerHTML = renderGroup(missingForm, "All pending orders have refund timelines set.");
+  }
+  function renderReminderBanner() {
+    const items = orders.map(o => ({ order: o, info: getOrderRefundInfo(o) }));
+    const dueOrOverdue = items.filter(x => !x.info.isCredited && x.info.dueDateStr && x.info.daysDiff <= 2);
+    const deliveryDueNow = items.filter(x => x.info.deliveryFormNeedsAction && x.info.deliveryFormDaysDiff <= 0);
+    const deliverySoon = items.filter(x => x.info.deliveryFormNeedsAction && x.info.deliveryFormDaysDiff > 0 && x.info.deliveryFormDaysDiff <= 2);
+    const overdueCount = dueOrOverdue.filter(x => x.info.daysDiff < 0).length;
+    const todayCount = dueOrOverdue.filter(x => x.info.daysDiff === 0).length;
+    const soonCount = dueOrOverdue.filter(x => x.info.daysDiff > 0).length;
+    const alertTotal = overdueCount + todayCount + deliveryDueNow.length;
+    const navBadge = document.getElementById("navAlertBadge");
+    const headerDot = document.getElementById("headerAlertDot");
+    if (alertTotal > 0) {
+      navBadge.style.display = "flex"; navBadge.textContent = alertTotal;
+      headerDot.style.display = "flex"; headerDot.textContent = alertTotal;
+    } else {
+      navBadge.style.display = "none"; headerDot.style.display = "none";
+    }
+    const bannerEl = document.getElementById("reminderBannerContainer");
+    const parts = [];
+    if (deliveryDueNow.length) parts.push(`${deliveryDueNow.length} Delivery Form due`);
+    else if (deliverySoon.length) parts.push(`${deliverySoon.length} Delivery Form due soon`);
+    if (overdueCount) parts.push(`${overdueCount} refund overdue`);
+    if (todayCount) parts.push(`${todayCount} refund due today`);
+    if (soonCount) parts.push(`${soonCount} due within 2 days`);
+    if (parts.length === 0) { bannerEl.innerHTML = ""; return; }
+    bannerEl.innerHTML = `
+      <div class="reminder-banner ${alertTotal > 0 ? "urgent" : ""}" onclick="switchTab('reminders')">
+        <div>
+          <div class="reminder-banner-text">🔔 Alert: ${parts.join(" • ")}</div>
+          <div class="reminder-banner-sub">Tap to view pending refund & Collabwishform reminders</div>
+        </div>
+        <span style="font-weight:800; font-size:16px;">›</span>
+      </div>`;
+  }
+  function updateNotificationUI() {
+    const btn = document.getElementById("notifToggleBtn");
+    const enableBtn = document.getElementById("enableNotifBtn");
+    const note = document.getElementById("notifStatusNote");
+    if (!("Notification" in window)) {
+      note.textContent = "Notifications require adding this app to your iPhone Home Screen (iOS 16.4+) or using in-app alerts.";
+      return;
+    }
+    if (Notification.permission === "granted") {
+      btn.classList.add("notif-enabled");
+      enableBtn.textContent = "Notifications Enabled ✓";
+      enableBtn.classList.remove("btn-primary");
+      enableBtn.classList.add("btn-green");
+      note.textContent = "Permission granted. Refund & 6-day Collabwishform alerts fire automatically when you open the app.";
+    } else if (Notification.permission === "denied") {
+      note.textContent = "Notification permission was blocked. Enable it in device settings.";
+    } else {
+      note.textContent = "Tap 'Enable Notifications' to receive local deadline alerts.";
+    }
+  }
+  async function requestNotifications() {
+    if (!("Notification" in window)) { showToast("Using in-app alerts"); switchTab("reminders"); return; }
+    try {
+      const perm = await Notification.requestPermission();
+      updateNotificationUI();
+      if (perm === "granted") { showToast("Notifications enabled!"); checkAndFireDueNotifications(true); }
+      else showToast("Permission not granted");
+    } catch (_) { showToast("Could not request notifications"); }
+  }
+  function sendTestNotification() {
+    if (!("Notification" in window) || Notification.permission !== "granted") { requestNotifications(); return; }
+    new Notification("Order Tracker Reminder", { body: "Notifications are working! You'll be alerted for refunds & Collabwishform delivery forms." });
+    showToast("Test notification sent");
+  }
+  function checkAndFireDueNotifications(force = false) {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    const todayStr = toISODate(getTodayLocal());
+    let log = {};
+    try { log = JSON.parse(safeGetLS(NOTIF_LOG_KEY) || "{}"); } catch (_) {}
+    for (const o of orders) {
+      const info = getOrderRefundInfo(o);
+      if (info.isCredited) continue;
+      if (info.dueDateStr && info.daysDiff <= 0) {
+        const key = `ref_${o.id}_${todayStr}`;
+        if (force || !log[key]) {
+          try {
+            new Notification(
+              info.daysDiff === 0 ? `Refund Due Today: ${o.orderName}` : `Refund Overdue: ${o.orderName}`,
+              { body: `${formatINR(info.refundAmount)} • ${o.orderNo} (${info.statusLabel})` }
+            );
+          } catch (_) {}
+          log[key] = true;
+        }
+      }
+      if (info.deliveryFormNeedsAction && info.deliveryFormDaysDiff <= 0) {
+        const key = `del_${o.id}_${todayStr}`;
+        if (force || !log[key]) {
+          try {
+            new Notification(
+              `Collabwishform Delivery Form: ${o.orderName}`,
+              { body: `6 days completed! Fill Delivery Confirmation Form for ${o.orderNo}.` }
+            );
+          } catch (_) {}
+          log[key] = true;
+        }
+      }
+    }
+    safeSetLS(NOTIF_LOG_KEY, JSON.stringify(log));
+  }
+
+  /* =========================================================
+     9. ADD / EDIT ORDER FORM & MEDIA CAPTURE
+     ========================================================= */
+  function openAddForm() {
+    resetOrderForm();
+    document.getElementById("f_orderDate").value = toISODate(getTodayLocal());
+    populateOrderSiteDropdown("");
+    updateFormLiveCalc();
+    switchTab("add");
+  }
+  function cancelOrderForm() { resetOrderForm(); switchTab("orders"); }
+  function resetOrderForm() {
+    document.getElementById("orderForm").reset();
+    document.getElementById("editOrderId").value = "";
+    document.getElementById("submitOrderBtn").textContent = "Save Order";
+    document.getElementById("navAddLabel").textContent = "Add Order";
+    document.getElementById("f_orderSiteLink").value = "";
+    clearSmartPasteBox();
+    populateOrderSiteDropdown("");
+    pendingFormMedia = {};
+    MEDIA_SLOTS.forEach(slot => renderSlotPreview(slot, null));
+    updateFormLiveCalc();
+  }
+  function updateFormLiveCalc() {
+    const total = parseFloat(document.getElementById("f_totalPrice").value) || 0;
+    const less = parseFloat(document.getElementById("f_lessPrice").value) || 0;
+    document.getElementById("formAutoRefund").textContent = formatINR(Math.max(0, total - less));
+    const expected = calculateWorkingEndDate(document.getElementById("f_refundFormDate").value, document.getElementById("f_refundPeriod").value);
+    document.getElementById("formExpectedDate").textContent = expected ? formatDisplayDate(expected) : "—";
+  }
+  function triggerMediaInput(slot, useCamera) {
+    const input = document.getElementById(useCamera ? `cam-${slot}` : `gal-${slot}`);
+    if (input) { input.value = ""; input.click(); }
+  }
+  function handleMediaSelected(event, slot) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    pendingFormMedia[slot] = { action: "set", blob: file, name: file.name, type: file.type };
+    renderSlotPreview(slot, pendingFormMedia[slot]);
+  }
+  function removeFormMedia(slot) {
+    pendingFormMedia[slot] = { action: "delete" };
+    renderSlotPreview(slot, null);
+  }
+  function renderSlotPreview(slot, mediaObj) {
+    const statusEl = document.getElementById(`status-${slot}`);
+    const previewEl = document.getElementById(`preview-${slot}`);
+    if (!mediaObj || mediaObj.action === "delete") {
+      statusEl.textContent = "Not attached";
+      statusEl.classList.remove("saved");
+      previewEl.innerHTML = "";
+      return;
+    }
+    statusEl.textContent = "✓ Ready / Saved";
+    statusEl.classList.add("saved");
+    const url = URL.createObjectURL(mediaObj.blob);
+    activeObjectUrls.push(url);
+    const isVideo = slot === "reviewVideo" || (mediaObj.type || "").startsWith("video/");
+    const thumbHtml = isVideo ? `<video src="${url}" class="media-thumb" muted playsinline></video>` : `<img src="${url}" class="media-thumb" alt="Preview" />`;
+    previewEl.innerHTML = `
+      <div class="media-preview-box">
+        ${thumbHtml}
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(mediaObj.name || MEDIA_LABELS[slot])}</div>
+          <div style="font-size:11px; color:var(--text-secondary);">${((mediaObj.blob.size || 0) / 1024).toFixed(1)} KB</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-soft-red" onclick="removeFormMedia('${slot}')">Remove</button>
+      </div>`;
+  }
+  async function editOrder(orderId) {
+    const order = orders.find(o => o.id === orderId);
+    if (!order) return;
+    resetOrderForm();
+    document.getElementById("editOrderId").value = order.id;
+    document.getElementById("submitOrderBtn").textContent = "Update Order";
+    document.getElementById("navAddLabel").textContent = "Edit Order";
+    document.getElementById("f_orderName").value = order.orderName || "";
+    document.getElementById("f_orderCode").value = order.orderCode || "";
+    document.getElementById("f_orderDate").value = order.orderDate || "";
+    document.getElementById("f_orderNo").value = order.orderNo || "";
+    document.getElementById("f_reviewerName").value = order.reviewerName || "";
+    document.getElementById("f_totalPrice").value = order.totalPrice ?? "";
+    document.getElementById("f_lessPrice").value = order.lessPrice ?? "";
+    document.getElementById("f_orderPlatform").value = order.orderPlatform || "";
+    document.getElementById("f_mediator").value = order.mediator || "";
+    document.getElementById("f_orderFormDate").value = order.orderFormDate || "";
+    document.getElementById("f_deliveryFormDate").value = order.deliveryFormDate || "";
+    document.getElementById("f_refundFormDate").value = order.refundFormDate || "";
+    document.getElementById("f_refundPeriod").value = order.refundPeriod ?? "";
+    document.getElementById("f_reviewStatus").value = order.reviewStatus || "";
+    document.getElementById("f_reviewLink").value = order.reviewLink || "";
+    document.getElementById("f_refundCredited").value = getOrderRefundInfo(order).isCredited ? "Yes" : "No";
+    populateOrderSiteDropdown(order.orderSite || "");
+    document.getElementById("f_orderSiteLink").value = getEffectiveSiteLink(order);
+    updateFormSiteInfo();
+    updateFormLiveCalc();
+    switchTab("add");
+    for (const slot of MEDIA_SLOTS) {
+      const rec = await getMediaRecord(order.id, slot);
+      if (rec && rec.blob) {
+        pendingFormMedia[slot] = { action: "keep", blob: rec.blob, name: rec.name, type: rec.type };
+        renderSlotPreview(slot, pendingFormMedia[slot]);
+      }
+    }
+  }
+  async function saveOrderForm(event) {
+    event.preventDefault();
+    const existingId = document.getElementById("editOrderId").value;
+    const id = existingId || ("ord_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7));
+    const selectedSite = document.getElementById("f_orderSite").value;
+    const siteName = selectedSite === "__ADD_NEW__" ? "" : selectedSite;
+    const siteLink = document.getElementById("f_orderSiteLink").value.trim();
+    if (siteName) ensureSiteExists(siteName, siteLink);
+    const orderObj = {
+      id,
+      orderName: document.getElementById("f_orderName").value.trim(),
+      orderCode: document.getElementById("f_orderCode").value.trim(),
+      orderDate: document.getElementById("f_orderDate").value,
+      orderNo: document.getElementById("f_orderNo").value.trim(),
+      reviewerName: document.getElementById("f_reviewerName").value.trim(),
+      totalPrice: parseFloat(document.getElementById("f_totalPrice").value) || 0,
+      lessPrice: parseFloat(document.getElementById("f_lessPrice").value) || 0,
+      orderPlatform: document.getElementById("f_orderPlatform").value.trim(),
+      orderSite: siteName,
+      orderSiteLink: siteLink,
+      mediator: document.getElementById("f_mediator").value.trim(),
+      orderFormDate: document.getElementById("f_orderFormDate").value,
+      deliveryFormDate: document.getElementById("f_deliveryFormDate").value,
+      refundFormDate: document.getElementById("f_refundFormDate").value,
+      refundPeriod: document.getElementById("f_refundPeriod").value !== "" ? parseInt(document.getElementById("f_refundPeriod").value, 10) : "",
+      reviewStatus: document.getElementById("f_reviewStatus").value.trim(),
+      reviewLink: document.getElementById("f_reviewLink").value.trim(),
+      refundCredited: document.getElementById("f_refundCredited").value,
+      createdAt: existingId ? ((orders.find(o => o.id === existingId) || {}).createdAt || Date.now()) : Date.now(),
+      updatedAt: Date.now()
+    };
+    if (existingId) {
+      const idx = orders.findIndex(o => o.id === existingId);
+      if (idx !== -1) orders[idx] = orderObj; else orders.unshift(orderObj);
+    } else orders.unshift(orderObj);
+    saveOrdersToStorage();
+    for (const slot of MEDIA_SLOTS) {
+      const m = pendingFormMedia[slot];
+      if (!m) continue;
+      if (m.action === "set" && m.blob) await saveMediaRecord(id, slot, m.blob, m.name, m.type);
+      else if (m.action === "delete") await deleteMediaRecord(id, slot);
+    }
+    resetOrderForm();
+    await renderAll();
+    checkAndFireDueNotifications();
+    switchTab("orders");
+    showToast(existingId ? "Order updated!" : "Order saved!");
+  }
+  async function toggleCredited(orderId, value) {
+    const order = orders.find(o => o.id === orderId);
+    if (!order) return;
+    order.refundCredited = value;
+    order.updatedAt = Date.now();
+    saveOrdersToStorage();
+    await renderAll();
+    showToast(value === "Yes" ? "Marked as Refund Credited ✓" : "Marked as Pending");
+  }
+  async function deleteOrder(orderId) {
+    const order = orders.find(o => o.id === orderId);
+    if (!order || !confirm(`Delete "${order.orderName}"?`)) return;
+    orders = orders.filter(o => o.id !== orderId);
+    saveOrdersToStorage();
+    await deleteAllMediaForOrder(orderId);
+    closeDetailModal();
+    await renderAll();
+    showToast("Order deleted");
+  }
+
+  /* =========================================================
+     10. FULL DETAIL VIEW MODAL & LIGHTBOX MEDIA VIEWER
+     ========================================================= */
+  async function openDetailModal(orderId) {
+    const order = orders.find(o => o.id === orderId);
+    if (!order) return;
+    const info = getOrderRefundInfo(order);
+    const mediaMap = mediaIndexMap[order.id] || {};
+    const siteLink = getEffectiveSiteLink(order);
+    const safeSiteHref = siteLink ? (siteLink.startsWith("http") ? siteLink : "https://" + siteLink) : "";
+    document.getElementById("detailModalTitle").textContent = order.orderName;
+    const mediaCardsHtml = MEDIA_SLOTS.map(slot => {
+      const exists = Boolean(mediaMap[slot]);
+      return `
+        <div class="detail-media-card ${exists ? "" : "empty"}" ${exists ? `onclick="viewMedia('${order.id}', '${slot}')"` : ""}>
+          <div style="font-size:22px; margin-bottom:4px;">${slot === "reviewVideo" ? "🎥" : "🖼️"}</div>
+          <div style="font-size:12px; font-weight:700;">${MEDIA_LABELS[slot]}</div>
+          <div style="font-size:11px; color:${exists ? "var(--green-dark)" : "var(--text-muted)"}; margin-top:2px;">
+            ${exists ? "Tap to view" : "Not attached"}
+          </div>
+        </div>`;
+    }).join("");
+    document.getElementById("detailModalBody").innerHTML = `
+      <div class="form-summary-bar">
+        <div><div class="summary-bar-label">Refund Amount</div><div class="summary-bar-amount">${formatINR(info.refundAmount)}</div></div>
+        <div><div class="summary-bar-label" style="text-align:right;">Expected Refund Date</div><div class="summary-bar-date">${info.dueDateStr ? formatDisplayDate(info.dueDateStr) : "—"}</div></div>
+      </div>
+      <div class="card">
+        <div class="detail-row"><span class="detail-key">Status</span><span class="detail-val">${escapeHTML(info.statusLabel)}</span></div>
+        ${info.deliveryFormNeedsAction ? `<div class="detail-row"><span class="detail-key">Collabwishform Alert</span><span class="detail-val" style="color:var(--purple);">${escapeHTML(info.deliveryFormStatusLabel)} (${formatDisplayDate(info.deliveryFormDueDateStr)})</span></div>` : ""}
+        <div class="detail-row"><span class="detail-key">Order Name</span><span class="detail-val">${escapeHTML(order.orderName)}</span></div>
+        <div class="detail-row"><span class="detail-key">Order Code</span><span class="detail-val">${escapeHTML(order.orderCode || "—")}</span></div>
+        <div class="detail-row"><span class="detail-key">Order Date</span><span class="detail-val">${formatDisplayDate(order.orderDate)}</span></div>
+        <div class="detail-row"><span class="detail-key">Order No</span><span class="detail-val">${escapeHTML(order.orderNo)}</span></div>
+        <div class="detail-row"><span class="detail-key">Reviewer Name</span><span class="detail-val">${escapeHTML(order.reviewerName)}</span></div>
+        <div class="detail-row"><span class="detail-key">Total Price</span><span class="detail-val">${formatINR(info.total)}</span></div>
+        <div class="detail-row"><span class="detail-key">Less Price</span><span class="detail-val">${formatINR(info.less)}</span></div>
+        <div class="detail-row"><span class="detail-key">Order Platform</span><span class="detail-val">${escapeHTML(order.orderPlatform || "—")}</span></div>
+        <div class="detail-row"><span class="detail-key">Order Site</span><span class="detail-val">${escapeHTML(order.orderSite || "—")}</span></div>
+        <div class="detail-row"><span class="detail-key">Order Site Link</span><span class="detail-val">${safeSiteHref ? `<a href="${escapeHTML(safeSiteHref)}" target="_blank" rel="noopener" style="color:var(--blue);">${escapeHTML(siteLink)} ↗</a>` : "—"}</span></div>
+        <div class="detail-row"><span class="detail-key">Mediator</span><span class="detail-val">${escapeHTML(order.mediator || "—")}</span></div>
+        <div class="detail-row"><span class="detail-key">Order Form Fill Date</span><span class="detail-val">${formatDisplayDate(order.orderFormDate)}</span></div>
+        <div class="detail-row"><span class="detail-key">Delivery Form Fill Date</span><span class="detail-val">${formatDisplayDate(order.deliveryFormDate)}</span></div>
+        <div class="detail-row"><span class="detail-key">Refund Form Fill Date</span><span class="detail-val">${formatDisplayDate(order.refundFormDate)}</span></div>
+        <div class="detail-row"><span class="detail-key">Refund Period</span><span class="detail-val">${order.refundPeriod !== "" && order.refundPeriod !== undefined ? order.refundPeriod + " working days" : "—"}</span></div>
+        <div class="detail-row"><span class="detail-key">Calculated End Date</span><span class="detail-val">${info.dueDateStr ? formatDisplayDate(info.dueDateStr) : "—"}</span></div>
+        <div class="detail-row"><span class="detail-key">Review / Rating</span><span class="detail-val">${escapeHTML(order.reviewStatus || "—")}</span></div>
+        <div class="detail-row"><span class="detail-key">Review Link</span><span class="detail-val">${order.reviewLink ? `<a href="${escapeHTML(order.reviewLink)}" target="_blank" rel="noopener" style="color:var(--blue);">Open Link ↗</a>` : "—"}</span></div>
+        <div class="detail-row"><span class="detail-key">Refund Credited</span><span class="detail-val">${info.isCredited ? "Yes ✓" : "No"}</span></div>
+      </div>
+      <div class="card"><h3 class="section-label">Media Attachments</h3><div class="detail-media-grid">${mediaCardsHtml}</div></div>
+      <div class="btn-grid-2">
+        <button class="btn btn-primary" onclick="closeDetailModal(); editOrder('${order.id}')">Edit Order</button>
+        <button class="btn btn-soft-red" onclick="deleteOrder('${order.id}')">Delete Order</button>
+      </div>`;
+    document.getElementById("detailModal").classList.add("open");
+  }
+  function closeDetailModal() { document.getElementById("detailModal").classList.remove("open"); }
+  async function viewMedia(orderId, slot) {
+    const rec = await getMediaRecord(orderId, slot);
+    if (!rec || !rec.blob) { showToast("Media file not found"); return; }
+    const url = URL.createObjectURL(rec.blob);
+    activeObjectUrls.push(url);
+    const isVideo = slot === "reviewVideo" || (rec.type || "").startsWith("video/");
+    document.getElementById("lightboxTitle").textContent = MEDIA_LABELS[slot];
+    const dl = document.getElementById("lightboxDownload");
+    dl.href = url; dl.download = rec.name || `${orderId}_${slot}`;
+    document.getElementById("lightboxMeta").textContent = `${rec.name || slot} • ${((rec.blob.size || 0) / 1024).toFixed(1)} KB`;
+    document.getElementById("lightboxContent").innerHTML = isVideo ? `<video src="${url}" controls autoplay playsinline></video>` : `<img src="${url}" alt="${MEDIA_LABELS[slot]}" />`;
+    document.getElementById("mediaLightbox").classList.add("open");
+  }
+  function closeLightbox() {
+    document.getElementById("mediaLightbox").classList.remove("open");
+    document.getElementById("lightboxContent").innerHTML = "";
+  }
+
+  /* =========================================================
+     11. CSV EXPORT & UNIVERSAL JSON BACKUP / RESTORE (+MEDIA)
+     ========================================================= */
+  function blobToDataURL(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(blob);
+    });
+  }
+  function dataURLToBlob(dataUrl, fallbackMime = "application/octet-stream") {
+    if (typeof dataUrl !== "string") return null;
+    let base64 = dataUrl, mime = fallbackMime;
+    if (dataUrl.startsWith("data:")) {
+      const parts = dataUrl.split(",");
+      if (parts.length < 2) return null;
+      const mimeMatch = parts[0].match(/data:([^;]+);base64/);
+      if (mimeMatch) mime = mimeMatch[1];
+      base64 = parts[1];
+    }
+    try {
+      const byteString = atob(base64);
+      const ab = new ArrayBuffer(byteString.length);
+      const ia = new Uint8Array(ab);
+      for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
+      return new Blob([ab], { type: mime });
+    } catch (_) { return null; }
+  }
+  async function backupJSON() {
+    showToast("Preparing full JSON backup (with photos & videos)...");
+    try {
+      const allMedia = await getAllMediaRecords();
+      const mediaByOrder = {};
+      for (const rec of allMedia) {
+        if (!rec.blob) continue;
+        const dataUrl = await blobToDataURL(rec.blob);
+        if (!mediaByOrder[rec.orderId]) mediaByOrder[rec.orderId] = {};
+        mediaByOrder[rec.orderId][rec.slot] = { name: rec.name, type: rec.type || rec.blob.type, dataUrl };
+      }
+      const payload = {
+        app: "Order Tracker",
+        version: 3,
+        exportedAt: new Date().toISOString(),
+        orderSites,
+        orders: orders.map(o => ({ ...o, media: mediaByOrder[o.id] || {} }))
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `order-tracker-backup-${toISODate(getTodayLocal())}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast(`Backup saved (${orders.length} orders, ${allMedia.length} media files)`);
+    } catch (e) { showToast("Backup failed: " + e.message); }
+  }
+  function triggerJSONUpload() {
+    const inp = document.getElementById("jsonFileInput");
+    inp.value = ""; inp.click();
+  }
+  function normalizeAnyDate(val) {
+    if (!val) return "";
+    const s = String(val).trim();
+    if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+    const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+    if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}`;
+    const parsed = new Date(s);
+    return !isNaN(parsed.getTime()) ? toISODate(parsed) : "";
+  }
+  function pickField(obj, keys, fallback = "") {
+    if (!obj || typeof obj !== "object") return fallback;
+    const lowerMap = {};
+    for (const k of Object.keys(obj)) lowerMap[k.toLowerCase().replace(/[^a-z0-9]/g, "")] = obj[k];
+    for (const candidate of keys) {
+      const norm = candidate.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (lowerMap[norm] !== undefined && lowerMap[norm] !== null && lowerMap[norm] !== "") return lowerMap[norm];
+    }
+    return fallback;
+  }
+  function extractMediaEntry(rawVal, defaultMime) {
+    if (!rawVal) return null;
+    if (typeof rawVal === "string" && (rawVal.startsWith("data:") || rawVal.length > 100)) {
+      const blob = dataURLToBlob(rawVal, defaultMime);
+      return blob ? { blob, name: "imported_media", type: blob.type || defaultMime } : null;
+    }
+    if (typeof rawVal === "object") {
+      const dataStr = rawVal.dataUrl || rawVal.dataURL || rawVal.data || rawVal.base64 || rawVal.url;
+      if (typeof dataStr === "string") {
+        const mime = rawVal.type || rawVal.mimeType || defaultMime;
+        const blob = dataURLToBlob(dataStr, mime);
+        return blob ? { blob, name: rawVal.name || "imported_media", type: blob.type || mime } : null;
+      }
+    }
+    return null;
+  }
+  function parseUniversalJSON(rawJson) {
+    let rawOrders = [], topMediaMap = {}, importedSites = [];
+    if (Array.isArray(rawJson)) rawOrders = rawJson;
+    else if (rawJson && typeof rawJson === "object") {
+      if (Array.isArray(rawJson.orderSites)) importedSites = rawJson.orderSites;
+      if (Array.isArray(rawJson.orders)) rawOrders = rawJson.orders;
+      else if (Array.isArray(rawJson.data)) rawOrders = rawJson.data;
+      else if (Array.isArray(rawJson.items)) rawOrders = rawJson.items;
+      else if (Array.isArray(rawJson.records)) rawOrders = rawJson.records;
+      else if (Array.isArray(rawJson.entries)) rawOrders = rawJson.entries;
+      else if (rawJson.orderName || rawJson.order_name || rawJson.orderNo || rawJson.order_no || rawJson.name) rawOrders = [rawJson];
+      if (rawJson.media && typeof rawJson.media === "object") topMediaMap = rawJson.media;
+      else if (rawJson.attachments && typeof rawJson.attachments === "object") topMediaMap = rawJson.attachments;
+    }
+    const normalizedOrders = [], normalizedMedia = [];
+    rawOrders.forEach((item, index) => {
+      if (!item || typeof item !== "object") return;
+      const origId = pickField(item, ["id", "_id", "orderId"], "");
+      const id = origId ? String(origId) : `imp_${Date.now()}_${index}_${Math.random().toString(36).slice(2, 6)}`;
+      const creditedRaw = pickField(item, ["refundCredited", "refund_credited", "credited", "isCredited", "refundStatus"], "No");
+      const creditedStr = String(creditedRaw).toLowerCase();
+      const isCred = creditedRaw === true || creditedRaw === 1 || ["yes", "true", "credited", "done", "paid"].includes(creditedStr);
+      const siteName = String(pickField(item, ["orderSite", "order_site", "site", "store", "source"], ""));
+      const siteLink = String(pickField(item, ["orderSiteLink", "order_site_link", "siteLink", "siteUrl"], ""));
+      const orderObj = {
+        id,
+        orderName: String(pickField(item, ["orderName", "order_name", "productName", "product", "title", "name"], "Imported Order")),
+        orderCode: String(pickField(item, ["orderCode", "order_code", "code", "dealCode"], "")),
+        orderDate: normalizeAnyDate(pickField(item, ["orderDate", "order_date", "date"], toISODate(getTodayLocal()))),
+        orderNo: String(pickField(item, ["orderNo", "order_no", "orderNumber", "order_number", "orderId"], "")),
+        reviewerName: String(pickField(item, ["reviewerName", "reviewer_name", "reviewer", "customerName", "buyer"], "")),
+        totalPrice: parseFloat(pickField(item, ["totalPrice", "total_price", "price", "amount", "paid"], 0)) || 0,
+        lessPrice: parseFloat(pickField(item, ["lessPrice", "less_price", "less", "discount", "commission"], 0)) || 0,
+        orderPlatform: String(pickField(item, ["orderPlatform", "order_platform", "platform", "marketplace"], "")),
+        orderSite: siteName,
+        orderSiteLink: siteLink,
+        mediator: String(pickField(item, ["mediator", "mediatorName", "agent"], "")),
+        orderFormDate: normalizeAnyDate(pickField(item, ["orderFormDate", "orderFormFillDate", "order_form_date", "order_form_fill_date"], "")),
+        deliveryFormDate: normalizeAnyDate(pickField(item, ["deliveryFormDate", "deliveryFormFillDate", "delivery_form_date", "delivery_form_fill_date"], "")),
+        refundFormDate: normalizeAnyDate(pickField(item, ["refundFormDate", "refundFormFillDate", "refund_form_date", "refund_form_fill_date"], "")),
+        refundPeriod: pickField(item, ["refundPeriod", "refund_period", "refundDays", "days"], ""),
+        reviewStatus: String(pickField(item, ["reviewStatus", "reviewType", "review", "rating", "liveReview"], "")),
+        reviewLink: String(pickField(item, ["reviewLink", "review_link", "link", "url"], "")),
+        refundCredited: isCred ? "Yes" : "No",
+        createdAt: Number(pickField(item, ["createdAt"], Date.now())) || Date.now(),
+        updatedAt: Date.now()
+      };
+      if (orderObj.refundPeriod !== "") {
+        const parsedDays = parseInt(orderObj.refundPeriod, 10);
+        orderObj.refundPeriod = isNaN(parsedDays) ? "" : parsedDays;
+      }
+      normalizedOrders.push(orderObj);
+      const itemMediaObj = (item.media && typeof item.media === "object") ? item.media : {};
+      const slotAliases = {
+        orderScreenshot: ["orderScreenshot", "order_screenshot", "orderImage"],
+        deliveryScreenshot: ["deliveryScreenshot", "delivery_screenshot", "deliveryImage"],
+        reviewScreenshot: ["reviewScreenshot", "review_screenshot", "reviewImage"],
+        reviewVideo: ["reviewVideo", "review_video", "video"]
+      };
+      for (const slot of MEDIA_SLOTS) {
+        const defaultMime = slot === "reviewVideo" ? "video/mp4" : "image/jpeg";
+        let rawSlot = pickField(itemMediaObj, slotAliases[slot], null) || pickField(item, slotAliases[slot], null);
+        if (!rawSlot && origId && topMediaMap[origId]) rawSlot = pickField(topMediaMap[origId], slotAliases[slot], null);
+        if (!rawSlot && origId && topMediaMap[`${origId}_${slot}`]) rawSlot = topMediaMap[`${origId}_${slot}`];
+        const parsedMedia = extractMediaEntry(rawSlot, defaultMime);
+        if (parsedMedia) normalizedMedia.push({ orderId: id, slot, ...parsedMedia });
+      }
+    });
+    return { orders: normalizedOrders, media: normalizedMedia, sites: importedSites };
+  }
+  function handleJSONFileSelected(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const normalized = parseUniversalJSON(JSON.parse(reader.result));
+        if (normalized.orders.length === 0) { showToast("No valid order entries found in JSON"); return; }
+        pendingImportPayload = normalized;
+        openImportModal(file.name, normalized);
+      } catch (_) { showToast("Invalid JSON file"); }
+    };
+    reader.readAsText(file);
+  }
+  function openImportModal(fileName, payload) {
+    document.getElementById("importModalBody").innerHTML = `
+      <div class="card">
+        <div style="font-size:14px; font-weight:700; margin-bottom:6px;">File: ${escapeHTML(fileName)}</div>
+        <div style="font-size:14px; color:var(--text-secondary); margin-bottom:14px;">
+          Detected <strong>${payload.orders.length}</strong> ${payload.orders.length === 1 ? "order" : "orders"} and
+          <strong>${payload.media.length}</strong> media ${payload.media.length === 1 ? "file" : "files"} (photos/videos).
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button class="btn btn-primary" onclick="executeJSONImport('merge')">Import & Add New Entries (Keep Existing)</button>
+          <button class="btn btn-soft-red" onclick="executeJSONImport('replace')">Full Restore (Replace All Existing Data)</button>
+          <button class="btn btn-soft" onclick="closeImportModal()">Cancel</button>
+        </div>
+      </div>`;
+    document.getElementById("importModal").classList.add("open");
+  }
+  function closeImportModal() { document.getElementById("importModal").classList.remove("open"); pendingImportPayload = null; }
+  async function executeJSONImport(mode) {
+    if (!pendingImportPayload) return;
+    const { orders: impOrders, media: impMedia, sites: impSites } = pendingImportPayload;
+    for (const s of impSites) {
+      if (s && s.name) ensureSiteExists(s.name, s.url || "");
+    }
+    for (const o of impOrders) {
+      if (o.orderSite) ensureSiteExists(o.orderSite, o.orderSiteLink || "");
+    }
+    if (mode === "replace") {
+      orders = impOrders;
+      await clearAllMediaDB();
+      for (const m of impMedia) await saveMediaRecord(m.orderId, m.slot, m.blob, m.name, m.type);
+    } else {
+      const existingIds = new Set(orders.map(o => o.id));
+      const idRemap = {};
+      for (const o of impOrders) {
+        let newId = o.id;
+        if (existingIds.has(newId)) newId = `${o.id}_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+        idRemap[o.id] = newId;
+        existingIds.add(newId);
+        orders.unshift({ ...o, id: newId });
+      }
+      for (const m of impMedia) await saveMediaRecord(idRemap[m.orderId] || m.orderId, m.slot, m.blob, m.name, m.type);
+    }
+    saveOrdersToStorage();
+    populateOrderSiteDropdown(document.getElementById("f_orderSite").value);
+    closeImportModal();
+    await renderAll();
+    checkAndFireDueNotifications();
+    showToast(mode === "replace" ? `Restored ${impOrders.length} orders!` : `Added ${impOrders.length} new entries!`);
+    switchTab("orders");
+  }
+  function exportToCSV() {
+    if (orders.length === 0) { showToast("No orders to export"); return; }
+    const headers = ["Order Name","Order Code","Order Date","Order No","Reviewer Name","Total Price","Less Price","Refund Amount","Order Platform","Order Site","Site Link","Mediator","Order Form Fill Date","Delivery Form Fill Date","Refund Form Fill Date","Refund Period (Working Days)","Expected Refund Date","Review / Rating","Review Link","Refund Credited","Status"];
+    const csvEscape = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const rows = orders.map(o => {
+      const info = getOrderRefundInfo(o);
+      return [o.orderName,o.orderCode,o.orderDate,o.orderNo,o.reviewerName,info.total,info.less,info.refundAmount,o.orderPlatform,o.orderSite,getEffectiveSiteLink(o),o.mediator,o.orderFormDate,o.deliveryFormDate,o.refundFormDate,o.refundPeriod,info.dueDateStr,o.reviewStatus,o.reviewLink,info.isCredited?"Yes":"No",info.statusLabel].map(csvEscape).join(",");
+    });
+    const blob = new Blob(["\uFEFF" + headers.map(csvEscape).join(",") + "\n" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `order-tracker-export-${toISODate(getTodayLocal())}.csv`; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    showToast("CSV exported!");
+  }
+  async function clearAllData() {
+    if (!confirm("Delete ALL orders and ALL offline screenshots/videos?")) return;
+    orders = [];
+    try {
+      localStorage.removeItem(ORDERS_KEY);
+      localStorage.removeItem(NOTIF_LOG_KEY);
+    } catch (_) {}
+    await clearAllMediaDB();
+    await renderAll();
+    showToast("All data cleared");
+  }
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+  }
+  (async function boot() {
+    try {
+      loadSitesFromStorage();
+      loadOrdersFromStorage();
+      populateOrderSiteDropdown("");
+      await openMediaDB();
+      await renderAll();
+      checkAndFireDueNotifications();
+    } catch (err) {
+      console.error("Boot error:", err);
+    }
+  })();
+</script>
+</body>
+</html>
