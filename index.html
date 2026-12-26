@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2811,6 +2810,148 @@
       console.error("Boot error:", err);
     }
   })();
+</script>
+
+<!-- ===== ADD-ON (naye features) — upar ka original code bilkul same hai ===== -->
+<style>
+.xchk{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;margin:6px 0 10px}
+.xchk input{width:22px;height:22px}
+.xchip{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid #E5E7EB;margin:2px 4px 2px 0}
+.xbar{margin-top:10px;padding-top:8px;border-top:1px dashed #D1D5DB}
+.xtile{border-radius:14px;padding:12px;text-align:center;font-weight:800;font-size:22px;flex:1;cursor:pointer}
+.xtile small{display:block;font-size:11px;font-weight:600}
+.xitem{border-radius:12px;padding:10px 12px;margin-top:8px;cursor:pointer}
+.xalert{border-radius:12px;padding:10px 12px;margin-top:8px;background:#FEF2F2;border:1px solid #FECACA;font-size:13px}
+.xdates{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.xph{display:inline-flex;gap:6px;align-items:center;background:#F3F4F6;border-radius:10px;padding:6px 10px;margin:4px 4px 0 0;font-size:13px}
+#xGal{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 12px 24px}
+#xGal img{width:100%;border-radius:12px;margin-bottom:10px;display:block}
+</style>
+<script>
+(function(){
+const $=id=>document.getElementById(id), T=()=>toISODate(getTodayLocal());
+const done=o=>getOrderRefundInfo(o).isCredited;
+const stage=o=>o.refundFormDate?'refund':o.deliveryFormDate?'delivery':o.orderFormDate?'order':'none';
+const COL={order:['#E3EEFF','#3B82F6'],delivery:['#DFF5E8','#10B981'],refund:['#F0E7FF','#8B5CF6'],none:['#FFFFFF','#E5E7EB']};
+const isSub=o=>!!o.xSubmitted||/submitted/i.test(o.reviewStatus||'');
+const needVid=o=>o.xVideo==='with'&&!done(o)&&!(mediaIndexMap[o.id]||{}).reviewVideo;
+const extras=id=>Object.keys(mediaIndexMap[id]||{}).filter(s=>s.indexOf('photo_')===0);
+const E=s=>escapeHTML(s==null?'':String(s));
+const D=d=>d?formatDisplayDate(d):'—';
+let delPhotos=[];
+
+/* ---------- form me naya card ---------- */
+const anchor=[...document.querySelectorAll('#orderForm h2.section-label')].find(h=>/Screenshots/.test(h.textContent));
+if(anchor)anchor.closest('.card').insertAdjacentHTML('beforebegin',`
+<div class="card"><h2 class="section-label">Extra Tracking</h2>
+<label class="xchk"><input type="checkbox" id="x_noOrderForm"> No order form required</label>
+<div class="form-group"><label class="form-label" for="x_orderNotify">Order form notification date</label><input type="date" id="x_orderNotify" class="form-control"></div>
+<label class="xchk"><input type="checkbox" id="x_delReq"> Delivery form required</label>
+<div class="form-group"><label class="form-label" for="x_delNotify">Delivery form notification date</label><input type="date" id="x_delNotify" class="form-control"></div>
+<div class="form-group"><label class="form-label" for="x_video">Review option</label><select id="x_video" class="form-control"><option value="">— chuno —</option><option value="with">With video</option><option value="without">Without video</option></select></div>
+<label class="xchk"><input type="checkbox" id="x_submitted"> Review submitted</label>
+<div class="form-group"><label class="form-label" for="x_returnClose">Return window closed date</label><input type="date" id="x_returnClose" class="form-control"></div>
+<label class="xchk"><input type="checkbox" id="x_received"> Order received</label>
+<div class="form-group"><label class="form-label" for="x_receivedDate">Received date (2 din baad review alert)</label><input type="date" id="x_receivedDate" class="form-control"></div>
+<div class="form-group"><label class="form-label" for="x_photos">Aur photos (ek saath kai chun sakte ho)</label><input type="file" id="x_photos" accept="image/*" multiple class="form-control"><div id="x_photoList"></div></div>
+</div>`);
+$('x_received')&&$('x_received').addEventListener('change',e=>{if(e.target.checked&&!$('x_receivedDate').value)$('x_receivedDate').value=T()});
+
+function fill(o){o=o||{};delPhotos=[];
+ $('x_noOrderForm').checked=!!o.xNoOrderForm;$('x_delReq').checked=!!o.xDelReq;$('x_submitted').checked=!!o.xSubmitted;$('x_received').checked=!!o.xReceived;
+ $('x_orderNotify').value=o.xOrderNotify||'';$('x_delNotify').value=o.xDelNotify||'';$('x_video').value=o.xVideo||'';
+ $('x_returnClose').value=o.xReturnClose||'';$('x_receivedDate').value=o.xReceivedDate||'';$('x_photos').value='';
+ $('x_photoList').innerHTML=o.id?extras(o.id).map((s,i)=>`<span class="xph" id="xp_${s}">📷 Photo ${i+1} <button type="button" class="btn btn-sm btn-soft-red" onclick="xDelPhoto('${s}')">✕</button></span>`).join(''):'';}
+function read(){return{xNoOrderForm:$('x_noOrderForm').checked,xDelReq:$('x_delReq').checked,xSubmitted:$('x_submitted').checked,xReceived:$('x_received').checked,
+ xOrderNotify:$('x_orderNotify').value,xDelNotify:$('x_delNotify').value,xVideo:$('x_video').value,xReturnClose:$('x_returnClose').value,xReceivedDate:$('x_receivedDate').value}}
+window.xDelPhoto=s=>{delPhotos.push(s);const e=$('xp_'+s);if(e)e.remove()};
+
+/* ---------- purane functions ke upar wrapper (andar ka code same) ---------- */
+const _reset=window.resetOrderForm;window.resetOrderForm=function(){_reset.apply(this,arguments);fill(null)};
+const _edit=window.editOrder;window.editOrder=async function(id){const p=_edit.apply(this,arguments);fill(orders.find(o=>o.id===id));await p};
+const _save=window.saveOrderForm;
+window.saveOrderForm=async function(ev){
+ if(ev&&ev.preventDefault)ev.preventDefault();
+ const eid=$('editOrderId').value,vals=read(),files=[...$('x_photos').files],del=delPhotos.slice(),before=new Set(orders.map(o=>o.id));
+ await _save.apply(this,arguments);
+ const o=eid?orders.find(x=>x.id===eid):orders.find(x=>!before.has(x.id));
+ if(!o)return;
+ Object.assign(o,vals);saveOrdersToStorage();
+ for(const s of del)await deleteMediaRecord(o.id,s);
+ for(let i=0;i<files.length;i++)await saveMediaRecord(o.id,'photo_'+Date.now()+'_'+i,files[i],files[i].name,files[i].type);
+ await refreshMediaIndex();await renderAll();xCheck();};
+const _del=window.deleteOrder;window.deleteOrder=async function(id){const ex=extras(id);await _del.apply(this,arguments);
+ if(!orders.some(o=>o.id===id)){for(const s of ex)await deleteMediaRecord(id,s);await refreshMediaIndex()}};
+
+/* ---------- filters ---------- */
+const pills=$('filterPills');
+if(pills)pills.insertAdjacentHTML('beforeend',[['x_sub','✅ Review Submitted','#DCFCE7'],['x_vid','🎥 Video Banani Hai','#FEF3C7'],['x_order','Order Form Filled',COL.order[0]],['x_delivery','Delivery Form Filled',COL.delivery[0]],['x_refund','Refund Form Filled',COL.refund[0]]]
+ .map(([k,n,c])=>`<button class="pill" data-filter="${k}" style="background:${c}" onclick="setFilter('${k}')">${n}</button>`).join(''));
+const cont=$('ordersListContainer');
+if(cont)cont.insertAdjacentHTML('beforebegin','<div style="font-size:12px;margin:6px 0">'+[['order','Order form filled'],['delivery','Delivery form filled'],['refund','Refund form filled']].map(([k,n])=>`<span class="xchip" style="background:${COL[k][0]};border-color:${COL[k][1]}">${n}</span>`).join('')+'</div>');
+
+const _ro=window.renderOrders;
+window.renderOrders=function(){
+ _ro.apply(this,arguments);
+ const f=typeof activeFilter==='string'?activeFilter:'all';let n=0;
+ document.querySelectorAll('#ordersListContainer .order-card').forEach(c=>{
+  const m=/openDetailModal\('([^']+)'\)/.exec(c.getAttribute('onclick')||'');if(!m)return;
+  const o=orders.find(x=>x.id===m[1]);if(!o)return;
+  const st=stage(o);c.style.background=COL[st][0];c.style.borderLeft='6px solid '+COL[st][1];
+  const ex=extras(o.id),ch=[];
+  if(o.xNoOrderForm)ch.push('No order form');
+  if(o.xDelReq)ch.push('Delivery form required'+(o.xDelNotify?' • 🔔 '+D(o.xDelNotify):''));
+  if(o.xOrderNotify&&!o.xNoOrderForm)ch.push('Order form 🔔 '+D(o.xOrderNotify));
+  if(o.xVideo)ch.push(o.xVideo==='with'?'🎥 With video'+(needVid(o)?' (banani hai)':''):'Without video');
+  if(isSub(o))ch.push('✅ Review submitted');
+  if(o.xReceived)ch.push('📦 Received '+D(o.xReceivedDate));
+  if(o.xReturnClose)ch.push('↩ Return window '+D(o.xReturnClose));
+  if(ch.length||ex.length)c.insertAdjacentHTML('beforeend','<div class="xbar">'+ch.map(t=>`<span class="xchip">${E(t)}</span>`).join('')+(ex.length?`<button class="btn btn-sm btn-soft-purple" onclick="event.stopPropagation();xGallery('${o.id}')">📷 ${ex.length} photos</button>`:'')+'</div>');
+  const ok=f==='x_sub'?isSub(o):f==='x_vid'?needVid(o):f==='x_order'?st==='order':f==='x_delivery'?st==='delivery':f==='x_refund'?st==='refund':true;
+  c.style.display=ok?'':'none';if(ok)n++;});
+ if(f.indexOf('x_')===0)$('ordersCountLabel').textContent=n+(n===1?' order':' orders');};
+
+window.xGallery=async function(id){
+ let h='<button class="btn btn-primary" style="margin-bottom:12px" onclick="document.getElementById(\'xGal\').remove()">Band karo</button>';
+ for(const s of extras(id)){const r=await getMediaRecord(id,s);if(r&&r.blob){const u=URL.createObjectURL(r.blob);activeObjectUrls.push(u);h+=`<img src="${u}" alt="Photo">`}}
+ const g=document.createElement('div');g.id='xGal';g.innerHTML=h;document.body.appendChild(g)};
+
+/* ---------- alerts + notifications ---------- */
+function alertsFor(o){if(done(o))return[];const t=T(),a=[],nm=o.orderName||o.orderNo||'Order',k=s=>s+'_'+o.id;
+ if(!o.xNoOrderForm&&!o.orderFormDate&&o.xOrderNotify&&o.xOrderNotify<=t)a.push({key:k('of'),t:'Order form bharo',b:nm});
+ if(o.xDelReq&&!o.deliveryFormDate&&o.xDelNotify&&o.xDelNotify<=t)a.push({key:k('df'),t:'Delivery form bharo',b:nm});
+ if(o.xReturnClose===t)a.push({key:k('rw0'),t:'Return window aaj band ho rahi hai',b:nm});
+ else if(o.xReturnClose&&o.xReturnClose===addCalendarDays(t,1))a.push({key:k('rw1'),t:'Return window kal band hogi',b:nm});
+ if(o.xReceived&&!isSub(o)&&o.xReceivedDate&&addCalendarDays(o.xReceivedDate,2)<=t)a.push({key:k('rv'),t:'Review do (received ko 2 din ho gaye)',b:nm});
+ const i=getOrderRefundInfo(o);if(i.dueDateStr&&i.daysDiff<=0)a.push({key:k('rf'),t:'Refund timeline khatam',b:nm+' • '+i.statusLabel});
+ return a}
+window.xCheck=function(){if(!('Notification'in window)||Notification.permission!=='granted')return;
+ let log={};try{log=JSON.parse(localStorage.getItem('ot_x_log')||'{}')}catch(_){}
+ for(const o of orders)for(const a of alertsFor(o)){const key=a.key+'_'+T();if(!log[key]){try{new Notification(a.t,{body:a.b})}catch(_){}log[key]=1}}
+ try{localStorage.setItem('ot_x_log',JSON.stringify(log))}catch(_){}};
+const _cn=window.checkAndFireDueNotifications;
+window.checkAndFireDueNotifications=function(){try{_cn.apply(this,arguments)}catch(_){}xCheck()};
+setInterval(()=>{xCheck();buildDash()},300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){xCheck();buildDash()}});
+
+/* ---------- dashboard ---------- */
+const vd=$('view-dashboard');let box=null;
+function buildDash(){if(!vd)return;if(!box){box=document.createElement('div');box.id='xDash';vd.appendChild(box)}
+ const pend=orders.filter(o=>!done(o)),al=pend.flatMap(alertsFor).map(a=>a);
+ const cnt=s=>orders.filter(o=>stage(o)===s).length;
+ const tile=(s,n)=>`<div class="xtile" style="background:${COL[s][0]};border:1px solid ${COL[s][1]}" onclick="switchTab('orders');setFilter('x_${s}')">${cnt(s)}<small>${n}</small></div>`;
+ const chip=(l,d,s,no)=>`<span class="xchip" style="background:${d?COL[s][0]:'#fff'};border-color:${d?COL[s][1]:'#E5E7EB'}">${l}: ${no?'Not req.':D(d)}</span>`;
+ const row=o=>{const st=stage(o);return `<div class="xitem" style="background:${COL[st][0]};border-left:5px solid ${COL[st][1]}" onclick="openDetailModal('${o.id}')"><b>${E(o.orderName||o.orderNo)}</b><div class="xdates">${chip('Order',o.orderFormDate,'order',o.xNoOrderForm&&!o.orderFormDate)}${chip('Delivery',o.deliveryFormDate,'delivery')}${chip('Refund',o.refundFormDate,'refund')}</div></div>`};
+ const list=(arr)=>arr.length?arr.map(o=>`<div class="xitem" style="background:#F9FAFB" onclick="openDetailModal('${o.id}')">${E(o.orderName||o.orderNo)}</div>`).join(''):'<div style="font-size:13px;color:var(--text-secondary)">Koi nahi.</div>';
+ const sub=orders.filter(isSub),vid=orders.filter(needVid);
+ box.innerHTML=`<div class="card"><h2 class="section-label">🔔 Aaj ke alerts (${al.length})</h2>${al.length?al.map(a=>`<div class="xalert"><b>${E(a.t)}</b><br>${E(a.b)}</div>`).join(''):'<div style="font-size:13px;color:var(--text-secondary)">Koi alert nahi.</div>'}</div>
+ <div class="card"><h2 class="section-label">Forms Status</h2><div style="display:flex;gap:8px">${tile('order','Order form filled')}${tile('delivery','Delivery form filled')}${tile('refund','Refund form filled')}</div></div>
+ <div class="card"><h2 class="section-label">Pending orders: name + form dates (${pend.length})</h2>${pend.map(row).join('')||'<div style="font-size:13px">Koi pending order nahi.</div>'}</div>
+ <div class="card"><h2 class="section-label">✅ Review submitted (${sub.length})</h2>${list(sub)}</div>
+ <div class="card"><h2 class="section-label">🎥 Video banani hai (${vid.length})</h2>${list(vid)}</div>`;}
+const _rd=window.renderDashboard;window.renderDashboard=function(){_rd.apply(this,arguments);buildDash()};
+setTimeout(()=>{try{buildDash();xCheck()}catch(e){console.error(e)}},1500);
+})();
 </script>
 </body>
 </html>
